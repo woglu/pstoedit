@@ -1,7 +1,7 @@
 /*
    PstoeditQtGUI.cpp : This file is part of pstoedit. Implementation of the QT GUI.
   
-   Copyright (C) 1993 - 2025 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -53,7 +53,7 @@ static const QString pstoeditWebS("https://www.pstoedit.com/");
 // QNetworkRequest::NoLessSafeRedirectPolicy - see below in CheckForUpdates()
 static const QString pstoeditGithub("https://github.com/woglu/pstoedit/");
 
-static QString GetValueOfOption(const OptionBase* theOption) {
+QString GetValueOfOption(const OptionBase* theOption) {
 	// using streams because returning a std:string from the DLL
 	// causes issues with memory management.
 	C_ostrstream tempstream;
@@ -214,10 +214,17 @@ void PstoeditQtGui::fillTabWithOptions(int new_tab_index, ProgramOptions* option
 	}
 }
 
-void PstoeditQtGui::transferOptionValues() {
+void PstoeditQtGui::transferOptionValuesFromGui() {
 	for (const auto& binder : widgetsToOptions) {
 		// logStream << "transferring value for " << binder->theOption->flag << endl;
-		binder->transferValue();
+		binder->transferValueFromGUI();
+	}
+}
+
+void PstoeditQtGui::transferOptionValuesToGui() {
+	for (const auto& binder : widgetsToOptions) {
+		// logStream << "transferring value for " << binder->theOption->flag << endl;
+		binder->transferValueToGUI();
 	}
 }
 
@@ -255,7 +262,7 @@ int PstoeditQtGui::createOptionTab(ProgramOptions* options, int sheet, const cha
 }
 
 
-void PstoeditQtGui::mapoptionstodialog() {
+void PstoeditQtGui::createMainDialogAndTabs() {
 	unsigned int sheet = 0; // iterates over all "categories" (or "option sheets") in pstoeditoptions
 	while (const char * sheetName = globaloptions->propSheetName(sheet)) {
 		if (!globaloptions->hideSheetFromGui(sheet)) {
@@ -324,7 +331,7 @@ void PstoeditQtGui::mapoptionstodialog() {
 		connect(inputFileButton, &QPushButton::released, this, &PstoeditQtGui::getInputFiles);
 	}
 	ui.formLayout->addRow("Target format", formatSelector);
-	connect(formatSelector, &QComboBox::activated, this, &PstoeditQtGui::updateOutputSuffix);
+	connect(formatSelector, &QComboBox::activated, this, &PstoeditQtGui::updateOutputSuffixAndDriverSpecificOptionTab);
 	{
 		QHBoxLayout* layout = new QHBoxLayout();
 		outputSuffix = new QLineEdit(".p2eout");
@@ -336,12 +343,24 @@ void PstoeditQtGui::mapoptionstodialog() {
 	connect(startStopButton, &QPushButton::released, this, &PstoeditQtGui::startOrStopConversion);
 	updateStartStopButton(ButtonState::FullyDisabled);
 
+#if 0
+	// TEST ONLY
+	dumpButton = new QPushButton("Dump changed options");
+	ui.formLayout->addRow(dumpButton);
+	connect(dumpButton, &QPushButton::clicked, this, &PstoeditQtGui::SaveChangedOptions);
+
+	loadButton = new QPushButton("Load options from file");
+	ui.formLayout->addRow(loadButton);
+	connect(loadButton, &QPushButton::clicked, this, &PstoeditQtGui::LoadOptionsFromFile);
+	//END TEST ONLY
+#endif
+
 	QPushButton* quitButton = new QPushButton("Quit");
 	ui.formLayout->addRow(quitButton);
 	connect(quitButton, &QPushButton::clicked, this, &PstoeditQtGui::quit, Qt::QueuedConnection);
 	ui.tabWidget->setCurrentWidget(ui.tab_ifo);
 
-	updateOutputSuffix();
+	updateOutputSuffixAndDriverSpecificOptionTab();
 	clearPstoeditDriverInfo_plainC(ptr);
 }
 
@@ -349,7 +368,7 @@ void PstoeditQtGui::quit() {
 	QCoreApplication::quit();
 }
 
-void PstoeditQtGui::updateOutputSuffix() {
+void PstoeditQtGui::updateOutputSuffixAndDriverSpecificOptionTab() {
 	const QString selectedFormat = formatSelector->currentText();
 	char tmpbuf[100];
 	std::strncpy(tmpbuf, selectedFormat.toStdString().c_str(), 99);
@@ -432,7 +451,7 @@ void PstoeditQtGui::startConversion() {
 	this->show();
 	this->update();
 	
-	transferOptionValues();
+	transferOptionValuesFromGui();
 	OptionBase* verboseOption = globaloptions->optionByFlag("-v");
 	verbose = (verboseOption && (GetValueOfOption(verboseOption) == "1"));
 
@@ -454,7 +473,7 @@ void PstoeditQtGui::startConversion() {
 	}
 
 	if (verbose) {
-		globaloptions->showvalues(logStream, true);
+		globaloptions->showvalues(logStream, false /*only changed*/, true /*with description*/);
 	}
 
 	const int numfiles = files.length();
@@ -495,6 +514,49 @@ void PstoeditQtGui::startOrStopConversion() {
 	}
 }
 
+void PstoeditQtGui::SaveChangedOptions() {
+	ofstream out("changed_options.txt");
+	logStream << "Dumping all changed options:" << endl;
+	transferOptionValuesFromGui(); // transfer values from GUI to options
+	for (const auto& binder : widgetsToOptions) {
+		OptionBase* theOption = binder->theOption;
+		if (theOption->hasChangedValue()) {
+			logStream << "Option " << theOption->flag << " from " << binder->tab_index << " tab changed to value '" << GetValueOfOption(theOption).toStdString().c_str() << "'" << endl;
+			out << theOption->flag << endl << GetValueOfOption(theOption).toStdString().c_str() << endl;
+		}
+	}
+	QString selectedFormat = formatSelector->currentText();
+	// select part till ';'
+	const int semico_pos = selectedFormat.indexOf(';');	
+	if (semico_pos > 0) {
+		selectedFormat = selectedFormat.left(semico_pos);
+	}
+	logStream << "Currently selected format is: " << selectedFormat.toStdString().c_str() << endl;
+	out << "-f" << endl << selectedFormat.toStdString().c_str() << endl;
+}
+
+void PstoeditQtGui::LoadOptionsFromFile() {
+	ifstream opt_in("changed_options.txt");
+	logStream << "Loading options from file:" << endl;
+	while (opt_in.good()) {
+		std::string flag;
+		std::getline(opt_in, flag);
+		if (!flag.length()) {
+			break;
+		}
+		std::string value;
+		std::getline(opt_in, value);
+		logStream << "Option " << flag.c_str() << " set to value '" << value.c_str() << "'" << endl;
+		OptionBase* theOption = globaloptions->optionByFlag(flag.c_str());
+		if (theOption) {
+			theOption->copyValueFromString(value.c_str());
+		} else {
+			logStream << "Warning: Option " << flag.c_str() << " not found in current options." << endl;
+		}
+	}
+}
+
+
 bool PstoeditQtGui::checkGhostscript() {
 	if (Verbose()) {
 		cout << "ARGV[0]: " << argv[0] << endl;
@@ -518,12 +580,15 @@ bool PstoeditQtGui::checkGhostscript() {
 					versionSelectorItems.push_front(QString(kv.second.c_str()));
 					if (kv.first == highestVersion) highestVersionString = kv.second;
 				}
+				delete[] versions;
+				delete[] versionstrings;
+				return true;
 			} else {
 				cout << "something unexpected happened" << endl;
+				delete[] versions;
+				delete[] versionstrings;
+				return false;
 			}
-			delete[] versions;
-			delete[] versionstrings;
-			return true;
 		} else {
 			cout << "Didn't find any installation of Ghostscript. Please install Ghostscript." << endl;
 			return false;
@@ -596,7 +661,7 @@ void PstoeditQtGui::About() {
 	message << "**About pstoedit**\n\n"
 		       "Pstoedit version: ";
 	message << get_pstoedit_version() << "  \n" ;
-	message <<	"Copyright (C) 1993 - 2025 Wolfgang Glunz " << "  \n"
+	message <<	"Copyright (C) 1993 - 2026 Wolfgang Glunz " << "  \n"
 				"All rights reserved" << "  \n"
 				"Pstoedit home page: " << QUrl(pstoeditWebS).toDisplayString().toStdString()  << "  \n"
 				"Refer to license.txt for conditions of distribution and use.\n\n"

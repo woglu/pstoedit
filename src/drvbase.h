@@ -5,7 +5,7 @@
    driver classes/backends. All virtual functions have to be implemented by
    the specific driver class. See drvSAMPL.cpp
   
-   Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -71,7 +71,6 @@ static constexpr unsigned int drvbaseVersion = 108;
 // 107 new driver descriptions -- added info about clipping
 // 108 new driver descriptions -- added info about driver options
 
-constexpr unsigned int  maxPages     = 10000;   // maximum number of pages - needed for the array of bounding boxes
 
 class DLLEXPORT Point
 {
@@ -329,7 +328,7 @@ public:
 	static void SetVerbose(bool param);
 	static unsigned int &totalNumberOfPages();
 	
-	static BBox	* bboxes() ; // [maxPages]; // array of bboxes - maxpages long
+	static std::vector<BBox>& bboxes() ; 
 	static RSString& pstoeditHomeDir(); // usually the place where the binary is installed
 	static RSString& pstoeditDataDir(); // where the fmp and other data files are stored
 
@@ -711,7 +710,7 @@ private:
 	const char * const * const defaultColors_;
 	const unsigned int  numberOfDefaultColors_;
 	char * newColors[maxcolors];
-    const makeColorNameType makeColorName_ ;
+        const makeColorNameType makeColorName_ ;
 
 	NOCOPYANDASSIGN(ColorTable)
 	ColorTable() = delete;

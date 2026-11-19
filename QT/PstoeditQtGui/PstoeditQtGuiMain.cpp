@@ -1,7 +1,7 @@
 /*
    PstoeditQtGUIMain.cpp : This file is part of pstoedit. Main program or the QT GUI.
   
-   Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -92,7 +92,7 @@ int main(int argc, char* argv[])
         // FIXME what if a filename was already given ???
         theGui.setProgramOptions(globaloptions);
         loadpstoeditplugins(argv[0], cerr, theGui.Verbose() /* verbose */);
-        theGui.mapoptionstodialog();
+        theGui.createMainDialogAndTabs();
     }
         
     const int result = a.exec();

@@ -4,7 +4,7 @@
    poptions.h : This file is part of pstoedit
    program option handling 
 
-   Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -110,6 +110,7 @@ public:
 	virtual bool copyValueFromString(const char *valuestring) = 0;
 	virtual const char *gettypename() const = 0;
 	virtual unsigned int gettypeID() const = 0;
+	virtual bool hasChangedValue() const = 0;
 	virtual void * GetAddrOfValue() = 0; // will return real type instead of void
 
 	//lint -esym(1540,OptionBase::flag) // not freed
@@ -134,11 +135,12 @@ class OptionT : public OptionBase {
 public:
 	OptionT /* < ValueType, ExtractorType > */ (bool optional_p, const char *flag_p, const char *argname_p, unsigned int propsheet_p, const char *description_p, const char * TeXhelp_p, const ValueType & initialvalue, bool hideInGui_p = false)	:
 		OptionBase(optional_p, flag_p, argname_p, propsheet_p, description_p, TeXhelp_p, hideInGui_p),
-		value(initialvalue) {
+		value(initialvalue), initialValue(initialvalue) {
 	};
 	OptionT /* < ValueType, ExtractorType > */ (bool optional_p, const char* flag_p, const char* argname_p, unsigned int propsheet_p, const char* description_p, const char* TeXhelp_p, ctorToUseForValue , bool hideInGui_p = false) :
 		OptionBase(optional_p, flag_p, argname_p, propsheet_p, description_p, TeXhelp_p, hideInGui_p),
-        value() // use default init for value
+          value(), // use default init for value
+          initialValue() 
 	{
 			//lint -esym(1401,*::value) // not initialized - we use the default ctor here
 	};
@@ -160,6 +162,8 @@ public:
 	virtual unsigned int gettypeID() const {
 		return ExtractorType::gettypeID();
 	}
+	virtual bool hasChangedValue() const { return value != initialValue; }
+	//
 	//lint -save -esym(1539,OptionBase::optional) // not assigned a value
 	//lint -e(1763)
   	ValueType & operator()() { return value; }
@@ -177,6 +181,7 @@ public:
 	virtual void * GetAddrOfValue() { return &value;}
 
 	ValueType value;
+	const ValueType initialValue;
 
 private:
 	OptionT() = delete;// disabled
@@ -209,9 +214,7 @@ public:
 	static constexpr int allSheets = -1;
 	void showhelp(ostream & outstr, const char* const introText, const char * prefix_for_anchor, bool forTeX, bool withdescription, int sheet ) const ;
 	void dumpunhandled(ostream & outstr) const ;	
-#if 1
-	void showvalues(ostream & outstr, bool withdescription = true) const ;
-#endif
+	void showvalues(ostream & outstr, bool onlyChanged, bool withdescription ) const ;
 	std::vector<OptionBase*>& getOptions(); 
 	const std::vector<OptionBase*>& getOptionConst() const; 
 	

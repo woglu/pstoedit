@@ -1502,7 +1502,7 @@ char *yytext;
    Simple parser to parse the intermediate flat PostScript and call the backend
    output routines.
 
-   Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -1889,11 +1889,13 @@ YY_RULE_SETUP
 			lineNumber++;
 	const float ury = popUnScaled(); 
 	const float urx = popUnScaled(); 
-	bboxes_ptr[currentPageNumber].ur = Point(urx,ury);	
+	BBox bbox; 
+	bbox.ur = Point(urx,ury);	
 	
 	const float lly = popUnScaled(); 
 	const float llx = popUnScaled();
-	bboxes_ptr[currentPageNumber].ll = Point(llx,lly);
+	bbox.ll = Point(llx,lly);
+	bboxes_ptr->push_back(bbox);
 
 //	cerr << llx <<  " " << lly <<  " " << urx <<  " " << ury << endl;
 	currentPageNumber++;
@@ -3984,14 +3986,14 @@ void PSFrontEnd::yylexcleanup()
 
 }
 
-unsigned int PSFrontEnd::readBBoxes(BBox * bboxes)
+unsigned int PSFrontEnd::readBBoxes(std::vector<BBox>& bboxes)
 {
 	bblexmode = true;
 	currentPageNumber = 0;
 	nextFreeNumber=0;
 	lineNumber = 1;
 	secondlineno = 1;
-	bboxes_ptr = bboxes;
+	bboxes_ptr = &bboxes;
 	yy_init = 1;
 	FILE * yyinsave = yyin; // because yy_init_globals resets it to 0
 	yy_init_globals();

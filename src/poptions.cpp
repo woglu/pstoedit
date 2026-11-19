@@ -2,7 +2,7 @@
    poptions.cpp : This file is part of pstoedit
    program option handling 
 
-   Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -113,23 +113,6 @@ unsigned int BoolBaseExtractor::gettypeID()
 	return bool_ty;
 }
 
-#if 0
-bool BoolInvertingExtractor::getvalue(const char *UNUSEDARG(optname),
-									  const char *UNUSEDARG(instring),
-									  unsigned int &UNUSEDARG(currentarg), bool &result)
-{
-	result = !result;			// just invert
-	return true;
-}
-
-bool BoolFalseExtractor::getvalue(const char *UNUSEDARG(optname), const char *UNUSEDARG(instring),
-								  unsigned int &UNUSEDARG(currentarg), bool &result)
-{
-	result = false;
-	return true;
-}
-#endif
-
 
 bool BoolTrueExtractor::getvalue(const char * /*optname*/,  const char *instring,
 								 unsigned int &currentarg, bool &result)
@@ -172,15 +155,19 @@ OptionBase* ProgramOptions::optionByFlag(const char* flag) {
 }
 
 // debug
-void ProgramOptions::showvalues(ostream & outstr, bool withdescription) const
+void ProgramOptions::showvalues(ostream & outstr, bool onlyChanged, bool withdescription) const
 {
 	for (unsigned int i = 0; i < numberOfOptions(); i++) {
+	  if (!onlyChanged ||
+	      alloptions[i]->hasChangedValue() ) {
 		(void) outstr.width(20);
 		outstr << alloptions[i]->flag << "\t : " << alloptions[i]->gettypename() << "\t : ";
-		if (withdescription)
+		if (withdescription) {
 			outstr << alloptions[i]->description << "\t : ";
-		(void) alloptions[i]->writevalue(outstr);
+		}
+	        (void) alloptions[i]->writevalue(outstr);
 		outstr << endl;
+  	  }
 	}
 }
 

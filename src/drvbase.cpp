@@ -2,7 +2,7 @@
    drvbase.cpp : This file is part of pstoedit
    Basic, driver independent output routines
 
-   Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -1608,11 +1608,11 @@ DescriptionRegister & DescriptionRegister::getInstance()
 
 // Implementation of SingleTon "Objects".
 
-BBox * drvbase::bboxes() {	// array of bboxes - maxpages long
+std::vector<BBox>& drvbase::bboxes() {
 #ifdef SINGLETONSONHEAP
 	static BBox * dummy = new BBox[maxPages];	return dummy;
 #else
-	static BBox dummy[maxPages]; return &(dummy[0]);
+	static std::vector<BBox> the_bboxes; return the_bboxes;
 #endif
 }
 

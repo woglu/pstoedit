@@ -4,7 +4,7 @@
    miscutil.h : This file is part of pstoedit
    header declaring misc utility functions
 
-   Copyright (C) 1998 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1998 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -119,6 +119,16 @@ public:
 	Argv() = default;
 	~Argv() { clear(); }
 
+	bool operator!=(const Argv& other) const {
+	  if (argc == other.argc) {
+		for (unsigned int i = 0; (i < argc) &&  (i < maxargs); i++) {
+			if ( !strequal(argv[i] , other.argv[i]) ) {
+				return true;
+			}
+		}
+		return false;
+	  } else return true;
+	}
 	void addarg(const char * const arg) { 
 		assert(argc<maxargs); //lint !e1776
 		if (argc < maxargs) {

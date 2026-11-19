@@ -67,6 +67,7 @@ stamp-h1
 /ltmain.sh
 /m4/
 /missing
+/tests/
 
 /src/pstoedit
 /src/pstoedit.ph

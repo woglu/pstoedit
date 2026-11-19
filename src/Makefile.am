@@ -170,7 +170,7 @@ $(srcdir)/pstoedit.ph : $(srcdir)/pstoedit.pro
 	awk -f $(srcdir)/ps_pro_to_ph.awk < $(srcdir)/pstoedit.pro > pstoedit.ph
 
 cppcheck:
-	cppcheck --inconclusive --enable=all `sh ./get_D_and_I_options.sh ${AM_CPPFLAGS}` ${SOURCES}
+	cppcheck --inconclusive --enable=all --suppress=missingIncludeSystem  --language=c++ `sh ./get_D_and_I_options.sh ${AM_CPPFLAGS}` ${SOURCES}
 
 clanganalyze:
 	for f in `ls ${SOURCES} | grep -v \.h | sort -u` ; do \

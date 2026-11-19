@@ -4,7 +4,7 @@
    psfront.h : This file is part of pstoedit
    contains the class responsible for reading the dumped PostScript format
   
-   Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -52,7 +52,7 @@ public:
 
 	void 		run(bool mergelines);	// do the conversion
 
-	unsigned int readBBoxes(BBox * bboxes);
+	unsigned int readBBoxes(std::vector<BBox>& bboxes);
 
 private:
 
@@ -89,7 +89,7 @@ private:
 	bool		constraintsChecked;
 	Point		currentpoint;
 	bool		bblexmode; // indicates whether just the scanning for the Bounding Box is needed
-	BBox *		bboxes_ptr;
+	std::vector<BBox> *		bboxes_ptr;
 
 	// Inhibitors (declared, but not defined)
 	PSFrontEnd(const PSFrontEnd&) = delete;

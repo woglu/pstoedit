@@ -2,7 +2,7 @@
    pstoedit.cpp : This file is part of pstoedit
    main control procedure
 
-   Copyright (C) 1993 - 2025 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -54,9 +54,7 @@ PsToEditOptions& PsToEditOptions::theOptions() // singleton
 
 #include "drvbase.h"
 
-#ifndef UPPVERSION
 #include "dynload.h"
-#endif
 
 #ifndef USEPROLOGFROMFILE
 #include "pstoedit.ph"
@@ -251,7 +249,8 @@ public:
 	bool fromgui;
 };
 
-#if 0
+#define CHECK_HEAP 0
+#if CHECK_HEAP
 #ifdef _DEBUG
 
 #include <windows.h>
@@ -278,9 +277,6 @@ void deleteProgramOptionsForDriver(ProgramOptions* options) {
 }
 
 
-
-#ifndef UPPVERSION
-//{ ifndef UPPVERSION
 #if defined(CANITERATEOVERLIBS)
 static int dl_iterate_callback(struct dl_phdr_info *info, size_t size, void *data){
 	if (size && info && strstr(info->dlpi_name, "libpstoedit.so.")) {
@@ -360,8 +356,7 @@ void loadpstoeditplugins(const char *progname, ostream & errstream, bool verbose
 #endif
 
 }
-//not UPPVERSION }
-#endif
+
 
 extern FILE *yyin;				// used by lexer
 						// This has to be declared here because of the extern "C"
@@ -490,7 +485,7 @@ int pstoedit(int argc, const char *const argv[], ostream & errstream,
 		errstream "built: " << __DATE__ << " - " 
 #endif
 		errstream << buildtype << " - " << compversion << ")"
-		" : Copyright (C) 1993 - 2025 Wolfgang Glunz\n";
+		" : Copyright (C) 1993 - 2026 Wolfgang Glunz\n";
 	}
 
 	//  handling of derived parameters
@@ -540,12 +535,9 @@ int pstoedit(int argc, const char *const argv[], ostream & errstream,
 		generalOptions.nameOfOutputFile = nullptr;
 	}
 
-#ifndef UPPVERSION
-// not needed for importps
 	if (!generalOptions.dontloadplugins) {
 		loadpstoeditplugins(argv[0], errstream, generalOptions.verbose());	// load the driver plugins
 	}
-#endif
 
 	if ((pushinsPtr != nullptr) && (pushinsPtr != getglobalRp())) {
 		getglobalRp()->mergeRegister(errstream, *pushinsPtr, "push-ins");
@@ -1011,6 +1003,11 @@ To get the pre 8.00 behaviour, either use -dNOEPS or run the file with (filename
 							"Warning: System specific fontmap not loaded - no pstoedit data directory found" << endl;
 				}
 			}
+
+			// TEST ONLY
+			// generalOptions.showvalues(cout, true, false);
+			// exit(0);
+			// TEST ONLY
 
 			RSString gsout;
 			int gsresult = 0;
@@ -1612,10 +1609,7 @@ static DriverDescription_S* getPstoeditDriverInfo_internal(bool withgsdrivers)
 		errorMessage("wrong version of pstoedit");
 		return nullptr;
 	}
-#ifndef UPPVERSION
-	// not needed for importps
 	loadpstoeditplugins("pstoedit", cerr, false);
-#endif
 
 	const size_t dCount = (size_t)getglobalRp()->nrOfDescriptions() + 1;
 	/* use malloc to be compatible with C */

@@ -1,7 +1,7 @@
 /*
    PstoeditQtGUI.h : This file is part of pstoedit. Implementation of the QT GUI.
   
-   Copyright (C) 1993 - 2025 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -38,10 +38,13 @@
 #include "pstoeditoptions.h"
 
 
+QString GetValueOfOption(const OptionBase* theOption);
+
 class WidgetToOptionBase {
 public:
     WidgetToOptionBase(OptionBase* theOption_p, int tab_index_p) : theOption(theOption_p), tab_index(tab_index_p) {}
-    virtual void transferValue() = 0;
+    virtual void transferValueFromGUI() = 0;
+	virtual void transferValueToGUI() = 0;
     OptionBase* const theOption;
     const int tab_index;    // the index of the tab where this option is shown in. 
                             // Needed because we need to delete the driver specific tab 
@@ -50,8 +53,12 @@ public:
 class CheckboxToOption : public WidgetToOptionBase {
 public:
     CheckboxToOption(QCheckBox* theWidget_p, OptionBase* theOption_p, int tab_index_p) : WidgetToOptionBase(theOption_p, tab_index_p), theWidget(theWidget_p) {}
-    virtual void transferValue() {
+    virtual void transferValueFromGUI() {
         theOption->copyValueFromString(theWidget->isChecked() ? "1" : "0");
+    }
+    virtual void transferValueToGUI() {
+        const QString value = GetValueOfOption(theOption);
+        theWidget->setChecked(value == "1");
     }
 private:
     QCheckBox* const theWidget;
@@ -60,10 +67,14 @@ private:
 class LineEditToOption : public WidgetToOptionBase {
 public:
     LineEditToOption(QLineEdit* theWidget_p, OptionBase* theOption_p, int tab_index_p) : WidgetToOptionBase(theOption_p, tab_index_p), theWidget(theWidget_p) {}
-    virtual void transferValue() {
-        QString value = theWidget->text();
+    virtual void transferValueFromGUI() {
+        const QString value = theWidget->text();
         theOption->copyValueFromString(value.toStdString().c_str());
     }
+	virtual void transferValueToGUI() {
+        const QString value = GetValueOfOption(theOption);
+	//	theWidget->setText(GetValueOfOption(theOption));
+	}
 private:
     const QLineEdit* const theWidget;
 };
@@ -71,9 +82,13 @@ private:
 class ComboBoxToOption : public WidgetToOptionBase {
 public:
     ComboBoxToOption(QComboBox* theWidget_p, OptionBase* theOption_p, int tab_index_p) : WidgetToOptionBase(theOption_p, tab_index_p), theWidget(theWidget_p) {}
-    virtual void transferValue() {
-        QString value = theWidget->currentText();
+    virtual void transferValueFromGUI() {
+        const QString value = theWidget->currentText();
         theOption->copyValueFromString(value.toStdString().c_str());
+    }
+	virtual void transferValueToGUI() {
+        const QString value = GetValueOfOption(theOption);
+     //   theWidget->setText(GetValueOfOption(theOption));
     }
 private:
     const QComboBox* const theWidget;
@@ -89,7 +104,7 @@ public:
     bool Verbose() const { return verbose; }
     bool checkGhostscript();
     void setProgramOptions(ProgramOptions* param);
-    void mapoptionstodialog();
+    void createMainDialogAndTabs();
     void logText(const QString& text) {
         ui.logWidget->insertPlainText(text);
         ui.logWidget->ensureCursorVisible();
@@ -101,16 +116,19 @@ private:
  
     void fillTabWithOptions(int new_tab_index, ProgramOptions* options, int sheet, unsigned int opttype, QFormLayout* layout, const char * anchorprefix);
     int  createOptionTab(ProgramOptions* options, int sheet, const char* const sheetName, const char * anchorprefix);
-    void transferOptionValues();
+    void transferOptionValuesFromGui();
+	void transferOptionValuesToGui();
     void removeTabFromMappingTable(int tab_to_be_removed);
     
     int  runConversion();
     void startConversion();
     void cancelConversion();
     void startOrStopConversion();
+    void SaveChangedOptions();
+	void LoadOptionsFromFile();
     void updateStartStopButton(ButtonState newState);
     void quit();
-    void updateOutputSuffix();
+    void updateOutputSuffixAndDriverSpecificOptionTab();
     void getInputFiles();
   
   
@@ -133,6 +151,8 @@ private:
     QLineEdit* inputFilesOutput = nullptr;
     QLineEdit* outputSuffix = nullptr;
     QPushButton* startStopButton = nullptr;
+    QPushButton* dumpButton = nullptr;
+    QPushButton* loadButton = nullptr;
     ButtonState buttonState = ButtonState::FullyDisabled;
     QFuture<int> future_for_conversion;
     bool continue_conversion = true;
