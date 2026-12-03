@@ -33,13 +33,13 @@ Some features that are not supported by every backend of pstoedit:
 The configure script checks for the availability of several third party components and configures the build process accordingly. The following components are being checked:
 
 * pdflatex for the generation of the manual - Mandatory
-* libplot and libplotter for using the additional backends provided by those libs (apt name libplot-dev) - Optional. When avaailable adds a bunch of more backend options via the libplotter.
+* libplot and libplotter for using the additional backends provided by those libs (apt name libplot-dev, openSUSE name plotutils-devel) - Optional. When avaailable adds a bunch of more backend options via the libplotter.
 * QT for GUI - Optional
-* libzip for ppt backend (apt name libzip-dev) - Optional. When available the PPTX (PowerPoint) backend is enabled.
-* libemf for enhanced windows metafiles (apt name libemf-dev) - Optional. Needed for the EMF backend.
+* libzip for ppt backend (apt name libzip-dev, openSUSE name libzip-devel) - Optional. When available the PPTX (PowerPoint) backend is enabled.
+* libemf for enhanced windows metafiles (apt name libemf-dev, openSUSE name libEMF-devel) - Optional. Needed for the EMF backend.
 * libmagic for Magic drivers - Optional. Provides access to drivers provided by the libmagic.
 
-see also the [recommended apt packages](doc/pstoedit.linux.prerequisites.md)
+see also the [recommended packages](doc/pstoedit.linux.prerequisites.md)
 
 
 ### Run time Dependencies
