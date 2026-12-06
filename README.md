@@ -18,7 +18,7 @@ pstoedit works reasonable with PostScript files containing
 
 Try to run it on golfer.ps or tiger.ps that comes with Ghostscript, e.g.,
 ```bash
-pstoedit -f <your format> <local path where GhostScript is installed>/examples/tiger.ps tiger.<suffix>
+pstoedit -f < your format > < local path where GhostScript is installed >/examples/tiger.ps tiger.<suffix>
 ```
 
 Since version 4.0, there is also a GUI for pstoedit - PstoeditQtGui
