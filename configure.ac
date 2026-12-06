@@ -322,6 +322,11 @@ dnl
 		LIBMAGICK_CFLAGS="-DHAVE_MAGIC $LIBMAGICK_CFLAGS" 
 		LIBMAGICK_LDFLAGS="$LIBMAGICK_LIBS" , 
 		echo "trying other methods for finding ImageMagick")
+	if test -n "$LIBMAGICK_CFLAGS" ; then
+          AC_MSG_RESULT([** ImageMagick++ driver is enabled.])
+	else 
+          AC_MSG_WARN([** ImageMagick++ driver is disabled.])
+	fi
   else
 	AC_PATH_PROG(MAGICK_CONFIG, Magick++-config)
 	if test -n "${MAGICK_CONFIG}"; then
@@ -351,7 +356,7 @@ dnl
   AC_SUBST(LIBMAGICK_LDFLAGS)
   AM_CONDITIONAL(HAVE_LIBMAGICK, test "$HAVE_LIBMAGICK" = yes)
 else
-  AC_MSG_WARN([magick support disabled by configure argument .])
+  AC_MSG_WARN([Magick support disabled by configure argument .])
   AM_CONDITIONAL(HAVE_LIBMAGICK, false )
 fi
 

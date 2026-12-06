@@ -52,7 +52,6 @@ public:
 	}*options;
 
 #include "drvfuncs.h"
-//	void show_rectangle(const float llx, const float lly, const float urx, const float ury);
 	void show_text(const TextInfo & textinfo) override;
 
 public:
@@ -61,7 +60,6 @@ public:
 
 private:
 	void create_vpath(Magick::VPathList & vpath);
-	//int	      imgcount;
 
 	Magick::Image * imageptr; 
 	

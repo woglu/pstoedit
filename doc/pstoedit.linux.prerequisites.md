@@ -18,9 +18,10 @@ zypper install autoconf libtool pkg-config make gcc-c++ ghostscript
 apt install libzip-dev
 apt install libemf-dev
 apt install libplot-dev
+apt install libmagick++-dev
 
 # openSUSE
-zypper install libzip-devel libEMF-devel plotutils-devel
+zypper install libzip-devel libEMF-devel plotutils-devel libmagick++-dev
 ```
 
 # For creating all the documentation

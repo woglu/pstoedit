@@ -2,7 +2,7 @@
    drvMAGICK.cpp : This file is part of pstoedit
    driver for Magick++ API.
 
-   Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1993 - 2026 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -36,20 +36,19 @@
 
 using namespace Magick;
 #ifdef MagickWebSite
-// This is GraphicsMagick
-// GraphicsMagick has version numbers different from ImageMagick
-// #if MagickLibVersion  < 0x201702
-typedef DrawableDashArray DrawableDashArrayType;
-typedef std::list < Magick::Drawable > drawListType;
+  // This is GraphicsMagick
+  // GraphicsMagick has version numbers different from ImageMagick
+  typedef DrawableDashArray DrawableDashArrayType;
+  typedef std::list < Magick::Drawable > drawListType;
 #else
-// This is for ImageMagick
-#if MagickLibVersion  > 0x700
-typedef DrawableStrokeDashArray DrawableDashArrayType;
-typedef std::vector < Magick::Drawable > drawListType;
-#else
-typedef DrawableDashArray DrawableDashArrayType;
-typedef std::list < Magick::Drawable > drawListType;
-#endif
+  // This is for ImageMagick
+  #if MagickLibVersion  > 0x700
+    typedef DrawableStrokeDashArray DrawableDashArrayType;
+    typedef std::vector < Magick::Drawable > drawListType;
+  #else
+    typedef DrawableDashArray DrawableDashArrayType;
+    typedef std::list < Magick::Drawable > drawListType;
+  #endif
 #endif
 
 static const bool withdummycontext = false; 
@@ -57,25 +56,15 @@ static const bool withdummycontext = false;
 // #define onedrawlist 1
 
 #ifdef onedrawlist
-static std::list < Magick::Drawable > drawList;
+  static std::list < Magick::Drawable > drawList;
 #endif
 
-//test typedef std::list<string> MyStringList;
 
 drvMAGICK::derivedConstructor(drvMAGICK):
 constructBase,
-//imgcount(0),
 imageptr(nullptr)
 {
 // driver specific initializations
-// and writing of header to output file
-//  outf << "MAGICK header \n";
-//  float           scale;
-//  float           x_offset;
-//  float           y_offset;
-
-//test MyStringList xxx("asdasda");
-//test xxx.push_back("asdsda");
 
 	try {
 		InitializeMagick(0);
@@ -91,10 +80,10 @@ imageptr(nullptr)
 #endif
 
 		// Display the result 
-		imageptr->display();
+		// imageptr->display();
 
-//  image.write("result.mvg");
-//  image.write("result.jpg");
+                //  image.write("result.mvg");
+                //  image.write("result.jpg");
 	}
 
 	catch (Exception & error_) {
@@ -116,7 +105,7 @@ drvMAGICK::~drvMAGICK()
 		imageptr->draw(drawList);
 #endif
 
-//      imageptr->write("result.mvg");
+                //      imageptr->write("result.mvg");
 #if 0
 		// write a jpeg version for debug purposes
 		cout << "writing result.jpg" << endl;
@@ -290,7 +279,6 @@ void drvMAGICK::show_path()
 		// dash handling
 		DashPattern dp(dashPattern());
 		const float *const d_numbers = dp.numbers;
-		// const int nr_of_entries = dp.nrOfEntries;
 		double *dasharray = new double[dp.nrOfEntries + 1];
 		for (int i = 0; i < dp.nrOfEntries; i++) {
 			dasharray[i] = d_numbers[i];
