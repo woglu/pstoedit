@@ -59,7 +59,7 @@ namespace {
                     sizeof(value) );
     }
 
-#ifdef _BIG_ENDIAN
+#ifdef PSTOEDIT_BIG_ENDIAN
 // taken from OpenOffice.org, sal/inc/osl/endian.h (LGPLed)
 # define MAKEWORD(bl, bh)    ((drvSVM::uInt16)((bl) & 0xFF) | (((drvSVM::uInt16)(bh) & 0xFF) << 8))
 # define LOBYTE(w)           ((drvSVM::uInt8)((drvSVM::uInt16)(w) & 0xFF))

@@ -36,7 +36,7 @@
 #define M_PI		3.14159265358979323846
 #endif
 
-#if defined(_BIG_ENDIAN)
+#if defined(PSTOEDIT_BIG_ENDIAN)
 WORD LittleEndian_Word(WORD w)
 {
 	union {
@@ -75,7 +75,7 @@ constexpr DWORD32 LittleEndian_Dword32(DWORD32 dw)
 {
 	return dw;
 }
-#endif /* defined(_BIG_ENDIAN) */
+#endif /* defined(PSTOEDIT_BIG_ENDIAN) */
 
 
 //
