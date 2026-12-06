@@ -97,14 +97,8 @@
 		#if __SUNPRO_CC_COMPAT >= 5
 // SUN's new compiler seems to work with STL (only)
 			#define HAVE_AUTOPTR
-			#ifndef INTERNALBOOL
-				#define INTERNALBOOL
-			#endif
 		#else
 // we compile with -compat=4 
-			#ifdef INTERNALBOOL
-				#undef INTERNALBOOL
-			#endif
 		#endif
 	#else
 // for the old version (CC 4.x)

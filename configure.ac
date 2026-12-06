@@ -4,11 +4,6 @@ dnl initial version by Scott Pakin <scott+ps2ed_AT_pakin.org>
 dnl Adapting automake
 dnl By Masatake YAMATO<jet _AT_ gyve.org>
 
-dnl ------------------------------------------------------------------------
-dnl NOTE: I have tested this only on Linux/g++, Solaris/g++, and Solaris/CC,
-dnl       as those are all the systems I have access to.
-dnl ------------------------------------------------------------------------
-
 dnl Initialize Autoconf. 
 AC_INIT([pstoedit],[4.4],[wglunz35_AT_pstoedit.net],[],[http://www.pstoedit.com])
 
@@ -149,7 +144,7 @@ AC_ARG_WITH([libplot],
 [AS_HELP_STRING([--with-libplot],[enable/disable libplot interface (default: enabled - use --without-libplot to disable)])],
 [with_libplot=$withval],[with_libplot=yes])
 AC_ARG_WITH([pptx],
-[AS_HELP_STRING([--with-pptx],[enable/disable pptx interface (default: enabled - use --without-pptX to disable)])],
+[AS_HELP_STRING([--with-pptx],[enable/disable pptx interface (default: enabled - use --without-pptx to disable)])],
 [with_pptx=$withval],[with_pptx=yes])
 
 
@@ -209,20 +204,20 @@ if test "${with_gui}" = "yes" ; then
 dnl
 dnl QT GUI
 dnl
-HAVE_QT=no
-AC_CHECK_PROG([QMAKE6FOUND],[qmake6],[true],[false])
+  HAVE_QT=no
+  AC_CHECK_PROG([QMAKE6FOUND],[qmake6],[true],[false])
 
-if test "${QMAKE6FOUND}"; then
-   QHEADERS=`qmake6 -query QT_INSTALL_HEADERS`
-   echo "QHEADERS=$QHEADERS"
-   QHEADERDIR=`echo "$QHEADERS" | sed s/-I//g`
-   if test -f "$QHEADERDIR/QtWidgets/QMainWindow" ; then
-     HAVE_QT=yes;
-     AC_MSG_RESULT(You seem to have QT headers)
-     AC_MSG_RESULT([** separate GUI enabled.])
-   else
-     AC_MSG_RESULT(You do not have QT headers. Cannot build the GUI.)
-   fi
+  if test "${QMAKE6FOUND}"; then
+    QHEADERS=`qmake6 -query QT_INSTALL_HEADERS`
+    echo "QHEADERS=$QHEADERS"
+    QHEADERDIR=`echo "$QHEADERS" | sed s/-I//g`
+    if test -f "$QHEADERDIR/QtWidgets/QMainWindow" ; then
+      HAVE_QT=yes;
+      AC_MSG_RESULT(You seem to have QT headers)
+      AC_MSG_RESULT([** separate GUI enabled.])
+    else
+      AC_MSG_RESULT(You do not have QT headers. Cannot build the GUI.)
+    fi
 
 dnl   CPPFLAGS="$CPPFLAGS -I$QHEADERS"
 dnl   echo "WWWWW CPPFLAGS=$CPPFLAGS"
@@ -237,17 +232,14 @@ dnl		]], [[ ]])],
 dnl		[HAVE_QT=yes;AC_MSG_RESULT(You seem to have QT headers );AC_MSG_RESULT([** QT GUI is enabled.])],
 dnl		[AC_MSG_RESULT(QT headers not found)])
 dnl    CPPFLAGS=${OLD_CPPFLAGS}
+  else
+    AC_MSG_WARN([** QT GUI is disabled because QT 6 was not found.])
+  fi
+  AM_CONDITIONAL(HAVE_QT, test "$HAVE_QT" = yes)
 else
-   AC_MSG_WARN([** QT GUI is disabled.])
+  AC_MSG_WARN([QT GUI disabled by configure argument .])
+  AM_CONDITIONAL(HAVE_QT, false )
 fi
-   AM_CONDITIONAL(HAVE_QT, test "$HAVE_QT" = yes)
-else
-   AC_MSG_WARN([QT GUI disabled by configure argument .])
-   AM_CONDITIONAL(HAVE_QT, false )
-fi
-
-
-
 
 
 AC_MSG_CHECKING(for mkstemp)
@@ -315,48 +307,22 @@ else
    AM_CONDITIONAL(HAVE_LIBZIP, false )
 fi
 
-
-
-
-
-
 if test "${with_magick}" = "yes" ; then
 dnl
 dnl Driver::libmagick++
 dnl If Magick++.h is found, use it.
 dnl
-HAVE_LIBMAGICK=no
-LIBMAGICK_CFLAGS=
-LIBMAGICK_LDFLAGS=
-PSTOEDIT_GCC_OK=yes
-if test "x${CC}" = xgcc; then 
-   AC_MSG_CHECKING(for gcc version)
-   GCC_VERSION=`${CC} --version`
-   changequote(,)dnl
-   GCC_MAJOR_VERSION=`echo $GCC_VERSION \
-   | sed -e "s/^\([0-9]*\)\.[0-9]*/\1/"`
-   GCC_MINOR_VERSION=`echo $GCC_VERSION \
-   | sed -e "s/^[0-9]*\.\([0-9]*\)/\1/"`
-   changequote([,])dnl
-   AC_MSG_RESULT([${GCC_MAJOR_VERSION}.${GCC_MINOR_VERSION}])
-   if test "x${GCC_MAJOR_VERSION}" = x2; then
-      PSTOEDIT_GCC_OK=no
-   fi
-fi
-
-if test "x${PSTOEDIT_GCC_OK}" = xno ; then
-      AC_MSG_WARN([** gcc version is too old to use Magick++ in pstoedit]) 
-      AC_MSG_WARN([** gcc version >= 3 is required.]) 
-      AC_MSG_WARN([** libMagick++ driver is disabled.])
-else
-      if test -n "$PKG_CONFIG"; then
+  HAVE_LIBMAGICK=no
+  LIBMAGICK_CFLAGS=
+  LIBMAGICK_LDFLAGS=
+  if test -n "$PKG_CONFIG"; then
         AC_MSG_CHECKING(ImageMagick flags through pkg-config)
 	PKG_CHECK_MODULES(LIBMAGICK, ImageMagick++, 
 		HAVE_LIBMAGICK=yes 
 		LIBMAGICK_CFLAGS="-DHAVE_MAGIC $LIBMAGICK_CFLAGS" 
 		LIBMAGICK_LDFLAGS="$LIBMAGICK_LIBS" , 
 		echo "trying other methods for finding ImageMagick")
-      else
+  else
 	AC_PATH_PROG(MAGICK_CONFIG, Magick++-config)
 	if test -n "${MAGICK_CONFIG}"; then
 	   AC_MSG_CHECKING(for version of "GraphicsMagick++" )   
@@ -380,19 +346,14 @@ else
 	else
 	      AC_MSG_WARN([** libMagick++ driver is disabled.])
 	fi
-      fi
-fi
-AC_SUBST(LIBMAGICK_CFLAGS)
-AC_SUBST(LIBMAGICK_LDFLAGS)
-AM_CONDITIONAL(HAVE_LIBMAGICK, test "$HAVE_LIBMAGICK" = yes)
+  fi
+  AC_SUBST(LIBMAGICK_CFLAGS)
+  AC_SUBST(LIBMAGICK_LDFLAGS)
+  AM_CONDITIONAL(HAVE_LIBMAGICK, test "$HAVE_LIBMAGICK" = yes)
 else
-   AC_MSG_WARN([magick support disabled by configure argument .])
-   AM_CONDITIONAL(HAVE_LIBMAGICK, false )
+  AC_MSG_WARN([magick support disabled by configure argument .])
+  AM_CONDITIONAL(HAVE_LIBMAGICK, false )
 fi
-
-
-
-
 
 if test "${with_emf}" = "yes" ; then
 dnl
@@ -481,33 +442,9 @@ else
    AM_CONDITIONAL(HAVE_LIBEMF, false )
 fi
 
-
-
-
-
-dnl
-dnl PNG and Zlib
-dnl
-dnl OBS: HAVE_LIBPNG=no
-dnl OBS: LIBPNG_CFLAGS=
-dnl OBS: LIBPNG_LDFLAGS=
-dnl OBS: AC_MSG_CHECKING(See if we have libpng and zlib)
-dnl OBS: AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <png.h>
-dnl OBS: 	 	 int i = PNG_TRANSFORM_IDENTITY; ]], [[ ]])],[dnl OBS:                HAVE_LIBPNG=yes;
-dnl OBS:                 LIBPNG_CFLAGS="-DHAVE_LIBPNG"; 
-dnl OBS:                 LIBPNG_LDFLAGS="-lpng -lz ";
-dnl OBS:                 AC_MSG_RESULT(You seem to have compatible version of libpng)],[dnl OBS:                AC_MSG_RESULT(You either have no libpng or an old version - 1.0.8 should be ok.)])
-dnl OBS: AC_SUBST(LIBPNG_LDFLAGS)
-dnl OBS: AC_SUBST(LIBPNG_CFLAGS)
-dnl OBS: AM_CONDITIONAL(HAVE_LIBPNG, test "$HAVE_LIBPNG" = yes)
-
 dnl
 dnl C++ compiler related checking
 dnl
-
-dnl See if we need to define a "bool" type.
-AC_MSG_CHECKING(for built-in "bool" datatype)
-AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[bool testing_bool; testing_bool=true;]])],[CXXFLAGS="$CXXFLAGS -DINTERNALBOOL"; AC_MSG_RESULT(yes)],[AC_MSG_RESULT(no)])
 
 dnl Add extra, platform-specific, C++ compiler options.
 AC_MSG_CHECKING(C++ compiler model)
