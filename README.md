@@ -17,7 +17,9 @@ pstoedit works reasonable with PostScript files containing
 * text with standard fonts
 
 Try to run it on golfer.ps or tiger.ps that comes with Ghostscript, e.g.,
+```bash
 pstoedit -f <your format> <local path where GhostScript is installed>/examples/tiger.ps tiger.<suffix>
+```
 
 Since version 4.0, there is also a GUI for pstoedit - PstoeditQtGui
 
@@ -32,12 +34,12 @@ Some features that are not supported by every backend of pstoedit:
 
 The configure script checks for the availability of several third party components and configures the build process accordingly. The following components are being checked:
 
-* pdflatex for the generation of the manual - Mandatory
-* libplot and libplotter for using the additional backends provided by those libs (apt name libplot-dev, openSUSE name plotutils-devel) - Optional. When avaailable adds a bunch of more backend options via the libplotter.
+* pdflatex for the generation of the manual - Recommended. If not available, no documentation will be generated.
+* libplot and libplotter for using the additional backends provided by those libs (apt name libplot-dev, openSUSE name plotutils-devel) - Optional. When available adds a bunch of more backend options via the libplotter.
 * QT for GUI - Optional
 * libzip for ppt backend (apt name libzip-dev, openSUSE name libzip-devel) - Optional. When available the PPTX (PowerPoint) backend is enabled.
 * libemf for enhanced windows metafiles (apt name libemf-dev, openSUSE name libEMF-devel) - Optional. Needed for the EMF backend.
-* libmagic for Magic drivers - Optional. Provides access to drivers provided by the libmagic.
+* ImageMagick/GraphicsMagick for Magic drivers - Optional. Provides access to drivers provided by ImageMagick/GraphicsMagick.
 
 see also the [recommended packages](doc/pstoedit.linux.prerequisites.md)
 
@@ -73,7 +75,7 @@ After a full build you can use the following steps to remove all the files which
   winget install pstoedit
 ```
 
-So far a binary is provided only for Windows, i.e no make system despite the availability of the source code. This is because the provided binary is based on several third party libraries and building them upfront is sometimes quite complex.
+So far only a binary is provided for Windows despite the availability of the source code. This is because the provided binary is based on several third party libraries and building them upfront is sometimes quite complex.
 ## License
 
 [GNU GPLv2](https://choosealicense.com/licenses/gpl-2.0/)
