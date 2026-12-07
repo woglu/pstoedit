@@ -18,7 +18,7 @@ pstoedit works reasonable with PostScript files containing
 
 Try to run it on some examples from the examples directory.
 ```bash
-pstoedit -f svg examples/illusion.ps illusion.svg 
+pstoedit -f svg examples/illusion.ps illusion.svg
 ```
 
 Since version 4.0, there is also a GUI for pstoedit - PstoeditQtGui

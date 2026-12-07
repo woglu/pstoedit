@@ -22,7 +22,7 @@ apt install libplot-dev
 apt install libmagick++-dev
 
 # openSUSE
-zypper install libzip-devel libEMF-devel plotutils-devel libmagick++-devel
+zypper install libzip-devel libEMF-devel plotutils-devel libMagick++-devel
 ```
 
 # For creating all the documentation
