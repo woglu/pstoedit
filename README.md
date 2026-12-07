@@ -16,9 +16,9 @@ pstoedit works reasonable with PostScript files containing
 * line drawings
 * text with standard fonts
 
-Try to run it on golfer.ps or tiger.ps that comes with Ghostscript, e.g.,
+Try to run it on some examples from the examples directory.
 ```bash
-pstoedit -f < your format > < local path where GhostScript is installed >/examples/tiger.ps tiger.<suffix>
+pstoedit -f svg examples/illusion.ps illusion.svg 
 ```
 
 Since version 4.0, there is also a GUI for pstoedit - PstoeditQtGui

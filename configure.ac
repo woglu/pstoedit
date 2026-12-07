@@ -207,7 +207,7 @@ dnl
   HAVE_QT=no
   AC_CHECK_PROG([QMAKE6FOUND],[qmake6],[true],[false])
 
-  if test "${QMAKE6FOUND}"; then
+  if test "${QMAKE6FOUND}" = true ; then
     QHEADERS=`qmake6 -query QT_INSTALL_HEADERS`
     echo "QHEADERS=$QHEADERS"
     QHEADERDIR=`echo "$QHEADERS" | sed s/-I//g`

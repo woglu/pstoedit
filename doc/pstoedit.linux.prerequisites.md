@@ -2,6 +2,7 @@
 ```bash
 # Debian/Ubuntu
 apt install autoconf
+apt install autoconf-archive
 apt install libtool
 apt install pkg-config
 apt install make
@@ -9,7 +10,7 @@ apt install g++
 apt install ghostscript
 
 # openSUSE
-zypper install autoconf libtool pkg-config make gcc-c++ ghostscript
+zypper install autoconf autoconf-archive libtool pkg-config make gcc-c++ ghostscript
 ```
 
 # For enabling some optional drivers
@@ -21,7 +22,7 @@ apt install libplot-dev
 apt install libmagick++-dev
 
 # openSUSE
-zypper install libzip-devel libEMF-devel plotutils-devel libmagick++-dev
+zypper install libzip-devel libEMF-devel plotutils-devel libmagick++-devel
 ```
 
 # For creating all the documentation
