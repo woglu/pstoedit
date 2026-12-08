@@ -838,12 +838,7 @@ void drvSVM::show_image(const PSImage& imageinfo)
 	// now transform image
 	for (long int y=0; y < height; y++) {
 		unsigned char* currOutput = &output[scanlineLen * y];
-		unsigned char* currMaskOutput = &outputMask[maskScanlineLen * y] - 1;
-#define HACK_FOR_UBSAN 0
-// see below for why this is needed
-#if HACK_FOR_UBSAN
-        unsigned char* currMaskOutputptr = &outputMask[maskScanlineLen * y] ; // without -1 - this is "needed" because of a UBSAN issue - see below
-#endif
+		unsigned char* const maskRow = &outputMask[maskScanlineLen * y];
 
 		for (long int x=0; x < width; x++) {
 			// now transform from device coordinate space to image space
@@ -854,29 +849,8 @@ void drvSVM::show_image(const PSImage& imageinfo)
 			const long int sourceX = (long int) (currPoint.x() + .5);
 			const long int sourceY = (long int) (currPoint.y() + .5);
 
-            // if the pixel is at the start of a new byte in the mask, advance the mask pointer
-            // x is multiple of 8
-            if( (x & 7L) == 0 ) {
-		        ++currMaskOutput;
-#if HACK_FOR_UBSAN
-                // at first (wnen x is 0), currMaskOutput is one before the start of outputMask, so we need to increment it to point to the first byte of outputMask
-                // but then it is the same as currentMaskOutputptr which was not decremented by 1
-                // laster we will increment currMaskOutputptr when x is 0, so it will be always the same as currMaskOutput
-                // All this is done to avoid an UBSAN error, but I don't understand why it is needed,
-                // For some unknown reason UBSAN report a "load of value 0x7fefc8bfffe7 which is not a valid value for type 'unsigned char'" warning
-                // if only currMaskOutput is used. I guess it tracks the pointer and thinks it might be one before the start as done in the initialization, but then it is incremented before use, so it should be okay.
-                if( currMaskOutput != currMaskOutputptr ) {
-                  currMaskOutputptr++;
-                }
-#endif
-	        }
-#if HACK_FOR_UBSAN
-            // this message is not expected to be printed, it is just for debugging the UBSAN issue
-	        if (currMaskOutput != currMaskOutputptr) { cout << "currMaskOutput != currMaskOutputptr" << endl; }
-#else
-            unsigned char * currMaskOutputptr = currMaskOutput;
-#endif
-	        assert( currMaskOutput == currMaskOutputptr);
+            // the mask byte holding the bit for pixel x (8 pixels per byte)
+            unsigned char * const currMaskOutputptr = maskRow + (x >> 3L);
 
 			// is the pixel within source bitmap bounds?
 			if (sourceX >= 0L && (unsigned long) sourceX < imageinfo.width &&
