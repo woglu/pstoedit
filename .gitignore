@@ -68,6 +68,7 @@ stamp-h1
 /m4/
 /missing
 /localtesting/
+/test/tmp/
 
 /src/pstoedit
 /src/pstoedit.ph
