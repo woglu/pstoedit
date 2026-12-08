@@ -58,6 +58,7 @@ public:
 
 	// Graphics attributes
 	linetype mmaDashing;
+	bool mmaDashing_initialized;
 	float mmaThickness;
 	float mmaR, mmaG, mmaB;
 

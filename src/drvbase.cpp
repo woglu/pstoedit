@@ -1176,7 +1176,12 @@ void drvbase::dumpPath(bool doFlushText)
 
 void drvbase::removeFromElementFromPath()
 {
-	currentPath->numberOfElementsInPath--;
+        // remove (and free) the last element of the current path
+	if (currentPath->numberOfElementsInPath > 0) {
+		currentPath->numberOfElementsInPath--;
+		currentPath->path[currentPath->numberOfElementsInPath]->deleteyourself();
+		currentPath->path[currentPath->numberOfElementsInPath] = nullptr;
+	}
 }
 
 void drvbase::addtopath(basedrawingelement * newelement) {

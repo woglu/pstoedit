@@ -48,7 +48,7 @@
 
 drvMMA::derivedConstructor(drvMMA):
 constructBase,
-mmaDashing(solid), mmaThickness(0.0), mmaR(0.0), mmaG(0.0), mmaB(0.0), buffer(tempFile.asOutput())
+mmaDashing(solid), mmaDashing_initialized(false), mmaThickness(0.0), mmaR(0.0), mmaG(0.0), mmaB(0.0), buffer(tempFile.asOutput())
 {
 //	bool show_usage_line = false;
 	// Driver options
@@ -182,8 +182,10 @@ void drvMMA::open_page()
 {
 	outf << "Graphics[{\n";
 	// Initialize with impossible values to force setting these values
+	// For the linetype we use a separate flag
 	// in show_path, show_text, ...
-	mmaDashing = linetype(-1);
+	mmaDashing = linetype(solid);
+	mmaDashing_initialized = false;
 	mmaThickness = -1.0; //lint !e736
 	mmaR = mmaG = mmaB = -1.0; //lint !e736 
 }
@@ -250,8 +252,9 @@ void drvMMA::show_text(const TextInfo & textinfo)
 
 void drvMMA::show_path()
 {
-	if (mmaDashing != currentLineType()) {
+	if (!mmaDashing_initialized || (mmaDashing != currentLineType())) {
 		mmaDashing = currentLineType();
+		mmaDashing_initialized = true;
 		switch (mmaDashing) {
 		case solid:
 			outf << "AbsoluteDashing[{}],\n";
