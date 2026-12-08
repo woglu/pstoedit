@@ -931,6 +931,8 @@ To get the pre 8.00 behaviour, either use -dNOEPS or run the file with (filename
 
 			if ((!outputdriver) || (!outputdriver->driverOK())) {
 				errstream << "Creation of driver failed " << endl;
+				delete [] nameOfOutputFilewithoutpercentD;
+				delete outputdriver;
 				return 1;
 			}
 
