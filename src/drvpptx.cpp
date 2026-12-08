@@ -885,7 +885,7 @@ void drvPPTX::close_page()
   zip_source_t * slideContents = zip_source_buffer(outzip, slideContents_c, strlen(slideContents_c), 1);
   ostringstream slideFileName;
   slideFileName << "ppt/slides/slide" << currentPageNumber << ".xml";
-  char * const slideFileName_c = strdup(slideFileName.str().c_str());  // libzip seems to store a pointer to this.
+  char * const slideFileName_c = strdup(slideFileName.str().c_str());  // libzip seems to copy the filename
   if (ZIP_ADD(outzip, slideFileName_c, slideContents) == -1) {
     RSString errmessage("ERROR: Failed to store ");
     errmessage += slideFileName_c ;
@@ -898,6 +898,8 @@ void drvPPTX::close_page()
     free(slideFileName_c); // make leak checkers happier
     abort();
   }
+
+  free(slideFileName_c); // make leak checkers happier
 
   // Clear the slide contents in preparation for the next page.
   slidef.str("");
