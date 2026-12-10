@@ -15,8 +15,10 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
-    - name: install dependencies
-      run: sudo apt-get install -y autoconf-archive libzip-dev libmagick++-dev libplot-dev
+    - name: install dependencies1
+      run: sudo apt-get install -y autoconf-archive 
+    - name: install dependencies2
+      run: sudo apt-get install -y libplot-dev libmagick++-dev libzip-dev 
     - name: autogen
       run: sh autogen.sh
     - name: configure
