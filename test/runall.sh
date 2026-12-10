@@ -12,8 +12,8 @@ export ASAN_OPTIONS=detect_leaks=1
 export UBSAN_OPTIONS=print_stacktrace=1
 # PROG=/mnt/f/sw/gstools/pstoedit.cur/x64/pstoedit.exe 
 PROG=../../src/pstoedit
-DRIVERS=magick
-# DRIVERS=`$PROG -listdrivers | grep -v "symbolic name;" | grep -v "gs;" | awk -F ';' '{ print $1}'`
+# DRIVERS=magick
+DRIVERS=`$PROG -listdrivers | grep -v "symbolic name;" | grep -v "gs;" | awk -F ';' '{ print $1}'`
 
 for format in $DRIVERS
 do

@@ -83,6 +83,18 @@ So far only a binary is provided for Windows despite the availability of the sou
 ## Test
 
 You can run some examples provided in the examples directory.
+For an intensive test you can build pstoedit with ASAN and UBSAN (address and undefined behavior) sanitizing enabled.
+There is a configure.for_sanitizers.sh script provided which runs the configure step again enabling the two sanitizers.
+After running this configure, run
+```bash
+  make clean
+  make
+````
+again which will build the binary and all libraries again.
+
+After that you can start the runall.sh script found in the test directory.
+This script will run all .ps files from the examples directory with all drivers that were built into pstoedit.
+
 
 ## Extending pstoedit
 
