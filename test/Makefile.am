@@ -1,2 +1,1 @@
-EXTRA_DIST = runall.sh
-SUBDIRS = gsdllinc
+EXTRA_DIST=runall.sh
