@@ -64,10 +64,10 @@ drvMAGICK::derivedConstructor(drvMAGICK):
 constructBase,
 imageptr(nullptr)
 {
-// driver specific initializations
-
+	// driver specific initializations
 	try {
-		InitializeMagick(0);
+		InitializeMagick(nullptr);
+		cout << "drvMAGICK: Compiled against Magick++ version " << MagickLibVersionText << endl;
 		imageptr = new Image(Geometry(600, 800), Color("white"));
  
 		if (withdummycontext)
@@ -82,40 +82,39 @@ imageptr(nullptr)
 		// Display the result 
 		// imageptr->display();
 
-                //  image.write("result.mvg");
-                //  image.write("result.jpg");
-	}
-
-	catch (Exception & error_) {
-		cout << "Caught exception: " << error_.what() << endl;
+        // image.write("result.mvg");
+        // image.write("result.jpg");
+	} catch (Exception & error_) {
+		cout << "Caught exception in ctor: " << error_.what() << endl;
 		ctorOK = false;
-		//return 1; 
 	}
 }
 
 drvMAGICK::~drvMAGICK()
 {
 	try {
-		if (withdummycontext)
-			imageptr->draw(DrawablePopGraphicContext());
+		if ((imageptr != nullptr ) && ctorOK) {
+			if (withdummycontext)
+				imageptr->draw(DrawablePopGraphicContext());
 
 #ifdef onedrawlist
-		drawList.push_back(DrawablePopGraphicContext());
-		// Draw everything using completed drawing list 
-		imageptr->draw(drawList);
+			drawList.push_back(DrawablePopGraphicContext());
+			// Draw everything using completed drawing list 
+			imageptr->draw(drawList);
 #endif
 
-                //      imageptr->write("result.mvg");
 #if 0
-		// write a jpeg version for debug purposes
-		cout << "writing result.jpg" << endl;
-		imageptr->write("result.jpg");
+			// write a jpeg version for debug purposes
+			cout << "writing result.jpg" << endl;
+			imageptr->write("result.jpg");
 #endif
-		if (Verbose()) cout << "writing " << outFileName.c_str() << endl;
-		imageptr->write(outFileName.c_str());
-	}
-	catch (const Exception & error_) {
-		cout << "Caught exception: " << error_.what() << endl;
+			if (Verbose()) cout << "writing " << outFileName.c_str() << endl;
+			imageptr->write(outFileName.c_str());
+		} else {
+			cout << "Something went wrong during initialization of the backend driver. No results produced" << endl;
+		}
+	} catch (const Exception & error_) {
+		cout << "Caught exception in dtor: " << error_.what() << endl;
 	}
 	delete imageptr;
 	imageptr = nullptr;
@@ -346,12 +345,16 @@ void drvMAGICK::show_image(const PSImage & imageinfo)
 			const double width = imageinfo.width;
 			const double height = imageinfo.height;
 
-			cout << " sx " << sx << " sy " << sy << " rx " << rx << " ry " << ry << " tx " << tx <<
-				" ty " << ty << " w " << width << " h " << height << endl;
+			if (Verbose()) {
+			  cout << " sx " << sx << " sy " << sy << " rx " << rx << " ry " << ry << " tx " << tx <<
+			  	  " ty " << ty << " w " << width << " h " << height << endl;
+			}
 
 			const std::string filename = imageinfo.FileName.c_str();
 
-			cout << "drawing subimage from " << filename << endl;
+			if (Verbose()) {
+			  cout << "drawing subimage from " << filename << endl;
+			}
 
 			drawList.push_back(DrawablePushGraphicContext());
 			drawList.push_back(DrawableAffine(sx, sy, rx, ry, tx, ty));
