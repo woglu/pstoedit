@@ -15,17 +15,47 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
-    - name: install dependencies1
-      run: sudo apt-get install -y autoconf-archive 
-    - name: install dependencies2
-      run: sudo apt-get install -y libplot-dev libmagick++-dev libzip-dev 
+    - name: install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y autoconf-archive ghostscript libplot-dev libmagick++-dev libzip-dev
     - name: autogen
       run: sh autogen.sh
     - name: configure
       run: ./configure --disable-check_for_gs --disable-docs
     - name: make
-      run: make
+      run: make -j$(nproc)
     - name: make check
       run: make check
     - name: make distcheck
-      run: export DISTCHECK_CONFIGURE_FLAGS="--disable-check_for_gs --disable-docs";make distcheck
+      # the examples were already tested by "make check", so test only one driver here
+      run: |
+        export DISTCHECK_CONFIGURE_FLAGS="--disable-check_for_gs --disable-docs"
+        export RUNALL_DRIVERS=svg
+        make distcheck
+
+  # builds with AddressSanitizer and UndefinedBehaviorSanitizer and runs all
+  # examples with all drivers (test/runtests.sh, started by "make check")
+  sanitizers:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y autoconf-archive ghostscript libplot-dev libmagick++-dev libzip-dev
+    - name: autogen
+      run: sh autogen.sh
+    - name: configure (ASAN + UBSAN)
+      run: sh configure.for_sanitizers.sh --disable-check_for_gs
+    - name: make
+      run: make -j$(nproc)
+    - name: make check
+      run: make check
+    - name: show logs of failed runs
+      if: failure()
+      run: |
+        cat test/test-suite.log || true
+        for f in $(grep -l -E "runtime error:|Sanitizer" test/tmp/log/*.log 2>/dev/null | head -5); do echo "=== $f"; head -60 "$f"; done
