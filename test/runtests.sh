@@ -120,16 +120,21 @@ for d in $DRIVERS; do
 done | xargs -n 2 -P "$JOBS" sh "$SELF" --one
 
 # --- summary -----------------------------------------------------------------
+# Note: grep reads the status files directly (no "cat | grep -q"), because grep -q
+# stops at the first match and a still writing cat would complain about a
+# broken pipe when SIGPIPE is ignored (e.g. below make or in a CI environment).
 echo "Summary (`ls "$RUNTMP/status" | wc -l` runs):"
 cat "$RUNTMP"/status/* | cut -d' ' -f1 | sort | uniq -c
-if cat "$RUNTMP"/status/* | grep -q '^SKIPPED'; then
-	echo "Skipped drivers (could not be created):" `cat "$RUNTMP"/status/* | grep '^SKIPPED' | cut -d' ' -f2 | sort -u`
+SKIPPED=`grep -h '^SKIPPED' "$RUNTMP"/status/* | cut -d' ' -f2 | sort -u`
+if [ -n "$SKIPPED" ]; then
+	echo "Skipped drivers (could not be created):" $SKIPPED
 fi
-BAD=`cat "$RUNTMP"/status/* | grep -E '^(FAILED|TIMEOUT|SANITIZER)' | sort`
+BAD=`grep -h -E '^(FAILED|TIMEOUT|SANITIZER)' "$RUNTMP"/status/* | sort`
 if [ -n "$BAD" ]; then
-	echo "Problems (see tmp/log/<driver>.<example>.log):"
-	echo "$BAD" | head -40
-	[ `echo "$BAD" | wc -l` -gt 40 ] && echo "... (`echo "$BAD" | wc -l` problems in total)"
+	NBAD=`printf '%s\n' "$BAD" | wc -l`
+	echo "Problems (see $RUNTMP/log/<driver>.<example>.log):"
+	printf '%s\n' "$BAD" | sed -n '1,40p'
+	[ "$NBAD" -gt 40 ] && echo "... ($NBAD problems in total)"
 	exit 1
 fi
 exit 0

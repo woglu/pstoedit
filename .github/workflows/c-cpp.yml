@@ -57,7 +57,7 @@ jobs:
     - name: autogen
       run: sh autogen.sh
     - name: configure (ASAN + UBSAN)
-      run: sh configure.for_sanitizers.sh --disable-check_for_gs
+      run: sh configure.for_sanitizers.sh 
     - name: make
       run: make -j$(nproc)
     - name: make check
