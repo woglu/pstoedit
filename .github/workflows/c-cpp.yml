@@ -33,6 +33,9 @@ jobs:
         export DISTCHECK_CONFIGURE_FLAGS="--disable-check_for_gs --disable-docs"
         export RUNALL_DRIVERS=svg
         make distcheck
+    - name: show logs of test runs
+      run: |
+        cat test/test-suite.log || true
 
   # builds with AddressSanitizer and UndefinedBehaviorSanitizer and runs all
   # examples with all drivers (test/runtests.sh, started by "make check")

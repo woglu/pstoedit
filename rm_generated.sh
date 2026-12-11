@@ -29,6 +29,7 @@ rm -f   Makefile.in \
         misc/Makefile.in \
         misc/swffonts/Makefile.in \
         missing \
+        test-driver \
         mkinstalldirs \
         msdev/Makefile.in \
         othersrc/Makefile.in \

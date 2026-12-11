@@ -67,6 +67,7 @@ stamp-h1
 /ltmain.sh
 /m4/
 /missing
+/test-driver
 /localtesting/
 /test/tmp/
 
