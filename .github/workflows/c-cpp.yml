@@ -34,7 +34,7 @@ jobs:
     - name: make distcheck
       # the examples were already tested by "make check", so test only one driver here
       run: |
-        export DISTCHECK_CONFIGURE_FLAGS="--disable-check_for_gs --disable-docs"
+        export DISTCHECK_CONFIGURE_FLAGS="--disable-docs"
         export RUNALL_DRIVERS=svg
         make distcheck
     - name: show logs of make distcheck runs
