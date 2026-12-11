@@ -67,7 +67,9 @@ imageptr(nullptr)
 	// driver specific initializations
 	try {
 		InitializeMagick(nullptr);
-		cout << "drvMAGICK: Compiled against Magick++ version " << MagickLibVersionText << endl;
+		if (Verbose()) {
+			cout << "drvMAGICK: Compiled against Magick++ version " << MagickLibVersionText << endl;
+		}
 		imageptr = new Image(Geometry(600, 800), Color("white"));
  
 		if (withdummycontext)
@@ -85,7 +87,7 @@ imageptr(nullptr)
         // image.write("result.mvg");
         // image.write("result.jpg");
 	} catch (Exception & error_) {
-		cout << "Caught exception in ctor: " << error_.what() << endl;
+		cerr << "Caught exception in ctor: " << error_.what() << endl;
 		ctorOK = false;
 	}
 }
@@ -108,13 +110,15 @@ drvMAGICK::~drvMAGICK()
 			cout << "writing result.jpg" << endl;
 			imageptr->write("result.jpg");
 #endif
-			if (Verbose()) cout << "writing " << outFileName.c_str() << endl;
+			if (Verbose()) {
+				cout << "writing " << outFileName.c_str() << endl;
+			}
 			imageptr->write(outFileName.c_str());
 		} else {
-			cout << "Something went wrong during initialization of the backend driver. No results produced" << endl;
+			cerr << "Something went wrong during initialization of the backend driver. No results produced" << endl;
 		}
 	} catch (const Exception & error_) {
-		cout << "Caught exception in dtor: " << error_.what() << endl;
+		cerr << "Caught exception in dtor: " << error_.what() << endl;
 	}
 	delete imageptr;
 	imageptr = nullptr;
@@ -219,7 +223,7 @@ are translation.
 		imageptr->draw(drawList);
 	}
 	catch (const Exception & error_) {
-		cout << "Caught exception: " << error_.what() << endl;
+		cerr << "Caught exception: " << error_.what() << endl;
 	}
 } 
 
