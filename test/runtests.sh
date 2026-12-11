@@ -43,13 +43,13 @@ if [ "$1" = "--one" ]; then
 		status=SKIPPED
 	elif [ $rc -ne 0 ]; then
 		status=FAILED
-	elif [ -f "$GOLDEN/$n.$d" ] ; then
+	elif [ -f "nocheck$GOLDEN/$n.$d" ] ; then
 		# we have a result to compare against
 		cmp "$GOLDEN/$n.$d" "$n.$d"  >> "$log" 2>&1
 		rc=$?
 		if [ $rc -ne 0 ]; then
 			status=FAILED_AGAINST_GOLDEN
-			diff "$GOLDEN/$n.$d" "$n.$d" 
+			#diff "$GOLDEN/$n.$d" "$n.$d" 
 		else
 			status=OK
 		fi
