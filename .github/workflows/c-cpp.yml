@@ -61,7 +61,7 @@ jobs:
     - name: make
       run: make -j$(nproc)
     - name: make check
-      run: echo make check
+      run: make check
     - name: show logs of failed runs
       if: failure()
       run: |
