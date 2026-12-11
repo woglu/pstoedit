@@ -22,7 +22,7 @@ jobs:
     - name: autogen
       run: sh autogen.sh
     - name: configure
-      run: ./configure --disable-check_for_gs --disable-docs
+      run: ./configure --disable-docs
     - name: make
       run: make -j$(nproc)
     - name: make check
