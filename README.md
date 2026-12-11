@@ -83,18 +83,36 @@ So far only a binary is provided for Windows despite the availability of the sou
 ## Test
 
 You can run some examples provided in the examples directory.
-For an intensive test you can build pstoedit with ASAN and UBSAN (address and undefined behavior) sanitizing enabled.
-There is a configure.for_sanitizers.sh script provided which runs the configure step again enabling the two sanitizers.
-After running this configure, run
+
+### Running all examples with all drivers
+
+`make check` runs the script `test/runtests.sh`. It converts every .ps file from the examples directory with
+every driver that was built into pstoedit and reports drivers that fail, time out or (see below) trigger a sanitizer report.
+Drivers that cannot be created on the current platform are reported as skipped.
+The output files and one log file per run are written to `test/tmp`.
+
+You can also start the script directly (from any directory), e.g.
 ```bash
-  make clean
-  make
-````
-again which will build the binary and all libraries again.
+test/runtests.sh                  # all drivers, in parallel
+test/runtests.sh -j 4 -t 60 svg   # only the svg driver, 4 runs in parallel, 60 seconds per run
+RUNALL_DRIVERS="svg emf" make check
+```
+The script exits with a non-zero status if any run failed.
 
-After that you can start the runall.sh script found in the test directory.
-This script will run all .ps files from the examples directory with all drivers that were built into pstoedit.
+### Sanitizers
 
+For an intensive test you can build pstoedit with ASAN and UBSAN (address and undefined behavior sanitizer) enabled.
+The script `configure.for_sanitizers.sh` runs the configure step with the needed compiler flags.
+It is best to do this in a separate copy or build directory, because the result is not meant for installation:
+```bash
+sh autogen.sh
+sh configure.for_sanitizers.sh
+make
+make check
+```
+Any ASAN, LSAN or UBSAN report during `make check` is treated as a failure.
+The complete log of a failed run is available in `test/tmp/log`.
+The same two jobs (normal build and sanitizer build) are run by the GitHub workflow in `.github/workflows`.
 
 ## Extending pstoedit
 
