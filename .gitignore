@@ -70,6 +70,10 @@ stamp-h1
 /test-driver
 /localtesting/
 /test/tmp/
+/test/*.log
+/test/*.trs
+/configure~
+/src/pstoedit_config.h.in~
 
 /src/pstoedit
 /src/pstoedit.ph
