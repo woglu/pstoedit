@@ -4,7 +4,7 @@
 # built into pstoedit and reports problems. Meant to be used with a normal build
 # and, even more useful, with a build made by configure.for_sanitizers.sh.
 #
-# usage: runall.sh [-j jobs] [-t seconds] [driver ...]
+# usage: runtests.sh [-j jobs] [-t seconds] [driver ...]
 #   -j jobs      number of runs in parallel (default: number of CPUs)
 #   -t seconds   time limit per single run (default: 120)
 #   driver ...   only test these drivers (default: all drivers). Alternatively
@@ -16,6 +16,15 @@
 #   FAILED     exit code != 0
 #   TIMEOUT    the run did not finish within the time limit
 #   SANITIZER  ASAN/LSAN/UBSAN report found in the output of the run
+#   FAILED_AGAINST_GOLDEN  the result differs from the file in test/golden
+#   OK_NOGOLDEN  like OK, but the result could not be compared with the golden file
+#              (embedded PNG made with a different Ghostscript version, see below)
+#
+# Golden files: if test/golden contains a file <example>.<driver>, the result is
+# compared byte by byte with it. Ghostscript writes its version into the PNG
+# images that end up embedded in the result. Therefore golden files containing
+# such an image are only compared if the installed Ghostscript has the version
+# listed in test/golden/GS_VERSION. Everything else is always compared.
 # The exit code of this script is 1 if there was any FAILED, TIMEOUT or SANITIZER
 # run, otherwise 0. Output files go to tmp/out/<driver>/, logs to tmp/log/
 # (both below the current directory; some drivers write extra files there).
@@ -43,7 +52,13 @@ if [ "$1" = "--one" ]; then
 		status=SKIPPED
 	elif [ $rc -ne 0 ]; then
 		status=FAILED
-	elif [ -f "nocheck$GOLDEN/$n.$d" ] ; then
+	elif [ -f "$GOLDEN/$n.$d" ] && [ -n "$GOLDEN_GS_VERSION" ] && [ "$GS_VERSION" != "$GOLDEN_GS_VERSION" ] \
+		&& grep -q 'data:image/png;base64' "$GOLDEN/$n.$d"; then
+		# The golden file contains an embedded PNG, and Ghostscript writes its
+		# version into that PNG. So the result can only be compared if the same
+		# Ghostscript version was used to create the golden file.
+		status=OK_NOGOLDEN
+	elif [ -f "$GOLDEN/$n.$d" ] ; then
 		# we have a result to compare against
 		cmp "$GOLDEN/$n.$d" "$n.$d"  >> "$log" 2>&1
 		rc=$?
@@ -85,7 +100,10 @@ top_srcdir=`cd "$top_srcdir" && pwd` || exit 2
 PROG=${PROG:-$top_builddir/src/pstoedit}
 EXAMPLES=$top_srcdir/examples
 GOLDEN=$top_srcdir/test/golden
-export GOLDEN
+# Ghostscript version used to create the golden files (see test/golden/GS_VERSION)
+GOLDEN_GS_VERSION=`head -n 1 "$GOLDEN/GS_VERSION" 2>/dev/null`
+GS_VERSION=`gs --version 2>/dev/null | head -n 1`
+export GOLDEN GOLDEN_GS_VERSION GS_VERSION
 RUNTMP=`pwd`/tmp
 if [ ! -x "$PROG" ]; then
 	echo "$PROG not found - build pstoedit first" >&2
@@ -128,6 +146,11 @@ done | xargs -n 2 -P "$JOBS" sh "$SELF" --one
 # broken pipe when SIGPIPE is ignored (e.g. below make or in a CI environment).
 echo "Summary (`ls "$RUNTMP/status" | wc -l` runs):"
 cat "$RUNTMP"/status/* | cut -d' ' -f1 | sort | uniq -c
+NOGOLDEN=`grep -l '^OK_NOGOLDEN' "$RUNTMP"/status/* | wc -l`
+if [ "$NOGOLDEN" -gt 0 ]; then
+	echo "Note: $NOGOLDEN comparison(s) with golden files skipped (OK_NOGOLDEN): Ghostscript is" \
+		"'$GS_VERSION', the golden files with embedded images were made with '$GOLDEN_GS_VERSION'."
+fi
 SKIPPED=`grep -h '^SKIPPED' "$RUNTMP"/status/* | cut -d' ' -f2 | sort -u`
 if [ -n "$SKIPPED" ]; then
 	echo "Skipped drivers (could not be created):" $SKIPPED
