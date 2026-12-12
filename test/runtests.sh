@@ -64,7 +64,8 @@ if [ "$1" = "--one" ]; then
 		rc=$?
 		if [ $rc -ne 0 ]; then
 			status=FAILED_AGAINST_GOLDEN
-			#diff "$GOLDEN/$n.$d" "$n.$d" 
+			# show first differences
+			diff "$GOLDEN/$n.$d" "$n.$d"  | head -40
 		else
 			status=OK
 		fi
