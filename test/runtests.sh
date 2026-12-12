@@ -18,6 +18,8 @@
 #   SANITIZER  ASAN/LSAN/UBSAN report found in the output of the run
 #   FAILED_AGAINST_GOLDEN  the result differs from the file in test/golden
 #   OK_NOGOLDEN  like OK, but the result could not be compared with the golden file
+#   OK_EXCLUDED  like OK, but the result is listed in test/golden/EXCLUDE
+#              and therefore not compared with the golden file
 #              (embedded PNG made with a different Ghostscript version, see below)
 #
 # Golden files: if test/golden contains a file <example>.<driver>, the result is
@@ -25,6 +27,12 @@
 # images that end up embedded in the result. Therefore golden files containing
 # such an image are only compared if the installed Ghostscript has the version
 # listed in test/golden/GS_VERSION. Everything else is always compared.
+#
+# Some results cannot be compared byte by byte, e.g. because the last digit of
+# some coordinates differs between machines. Such results can be listed in
+# test/golden/EXCLUDE, one <driver>/<example> per line (e.g. svg/spiral).
+# Everything after a # is a comment. The runs are still done and checked for
+# errors, only the comparison with the golden file is skipped.
 # The exit code of this script is 1 if there was any FAILED, TIMEOUT or SANITIZER
 # run, otherwise 0. Output files go to tmp/out/<driver>/, logs to tmp/log/
 # (both below the current directory; some drivers write extra files there).
@@ -32,6 +40,14 @@
 # When started by "make check" the variables top_srcdir and top_builddir are
 # provided by make. When started by hand, run it from anywhere - the paths are
 # derived from the location of this script.
+
+# is_excluded driver/example: true if listed in test/golden/EXCLUDE
+is_excluded() {
+	case " $GOLDEN_EXCLUDE " in
+		*" $1 "*) return 0 ;;
+	esac
+	return 1
+}
 
 # --- single run (called via xargs) ------------------------------------------
 if [ "$1" = "--one" ]; then
@@ -52,6 +68,9 @@ if [ "$1" = "--one" ]; then
 		status=SKIPPED
 	elif [ $rc -ne 0 ]; then
 		status=FAILED
+	elif [ -f "$GOLDEN/$d/$n.$d" ] && is_excluded "$d/$n"; then
+		# explicitly excluded from the comparison, see test/golden/EXCLUDE
+		status=OK_EXCLUDED
 	elif [ -f "$GOLDEN/$d/$n.$d" ] && [ -n "$GOLDEN_GS_VERSION" ] && [ "$GS_VERSION" != "$GOLDEN_GS_VERSION" ] \
 		&& grep -q 'data:image/png;base64' "$GOLDEN/$d/$n.$d"; then
 		# The golden file contains an embedded PNG, and Ghostscript writes its
@@ -105,7 +124,9 @@ GOLDEN=$top_srcdir/test/golden
 # Ghostscript version used to create the golden files (see test/golden/GS_VERSION)
 GOLDEN_GS_VERSION=`head -n 1 "$GOLDEN/GS_VERSION" 2>/dev/null`
 GS_VERSION=`gs --version 2>/dev/null | head -n 1`
-export GOLDEN GOLDEN_GS_VERSION GS_VERSION
+# results that are not compared with the golden files (see test/golden/EXCLUDE)
+GOLDEN_EXCLUDE=`sed -e 's/#.*//' "$GOLDEN/EXCLUDE" 2>/dev/null | tr -s ' \t\r\n' ' '`
+export GOLDEN GOLDEN_GS_VERSION GS_VERSION GOLDEN_EXCLUDE
 RUNTMP=`pwd`/tmp
 if [ ! -x "$PROG" ]; then
 	echo "$PROG not found - build pstoedit first" >&2
@@ -148,6 +169,10 @@ done | xargs -n 2 -P "$JOBS" sh "$SELF" --one
 # broken pipe when SIGPIPE is ignored (e.g. below make or in a CI environment).
 echo "Summary (`ls "$RUNTMP/status" | wc -l` runs):"
 cat "$RUNTMP"/status/* | cut -d' ' -f1 | sort | uniq -c
+EXCLUDED=`grep -l '^OK_EXCLUDED' "$RUNTMP"/status/* | wc -l`
+if [ "$EXCLUDED" -gt 0 ]; then
+	echo "Note: $EXCLUDED comparison(s) with golden files skipped (OK_EXCLUDED): listed in test/golden/EXCLUDE."
+fi
 NOGOLDEN=`grep -l '^OK_NOGOLDEN' "$RUNTMP"/status/* | wc -l`
 if [ "$NOGOLDEN" -gt 0 ]; then
 	echo "Note: $NOGOLDEN comparison(s) with golden files skipped (OK_NOGOLDEN): Ghostscript is" \

@@ -1,0 +1,5 @@
+# Results that are not compared with the golden files (see runtests.sh).
+# One entry per line: <driver>/<example>, e.g. svg/spiral
+# Everything after a # is a comment. Please give a reason for every entry.
+
+svg/spiral   # the last digit of some coordinates differs between machines
