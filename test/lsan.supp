@@ -1,0 +1,12 @@
+# Suppressions for LeakSanitizer (used by runtests.sh via LSAN_OPTIONS).
+#
+# Keep this list as short and as specific as possible: LSan matches a
+# suppression against ALL frames of the allocation stack, so a broad entry
+# (e.g. a whole library) would also hide real leaks of pstoedit.
+
+# Leak inside FreeType, called from ImageMagick 7 (GetTypeMetrics ->
+# FT_Glyph_To_Bitmap) when drvmagick++ draws text. Seen with ImageMagick 7.x
+# (libMagickCore-7.Q16.so.10) on Ubuntu 26.04. The memory is owned by
+# ImageMagick/FreeType, pstoedit has no way to free it.
+# TODO: remove when fixed upstream (check with newer ImageMagick/FreeType).
+leak:FT_Glyph_To_Bitmap
