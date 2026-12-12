@@ -52,20 +52,21 @@ if [ "$1" = "--one" ]; then
 		status=SKIPPED
 	elif [ $rc -ne 0 ]; then
 		status=FAILED
-	elif [ -f "$GOLDEN/$n.$d" ] && [ -n "$GOLDEN_GS_VERSION" ] && [ "$GS_VERSION" != "$GOLDEN_GS_VERSION" ] \
-		&& grep -q 'data:image/png;base64' "$GOLDEN/$n.$d"; then
+	elif [ -f "$GOLDEN/$d/$n.$d" ] && [ -n "$GOLDEN_GS_VERSION" ] && [ "$GS_VERSION" != "$GOLDEN_GS_VERSION" ] \
+		&& grep -q 'data:image/png;base64' "$GOLDEN/$d/$n.$d"; then
 		# The golden file contains an embedded PNG, and Ghostscript writes its
 		# version into that PNG. So the result can only be compared if the same
 		# Ghostscript version was used to create the golden file.
 		status=OK_NOGOLDEN
-	elif [ -f "$GOLDEN/$n.$d" ] ; then
+	elif [ -f "$GOLDEN/$d/$n.$d" ] ; then
 		# we have a result to compare against
-		cmp "$GOLDEN/$n.$d" "$n.$d"  >> "$log" 2>&1
+		cmp "$GOLDEN/$d/$n.$d" "$n.$d"  >> "$log" 2>&1
 		rc=$?
 		if [ $rc -ne 0 ]; then
 			status=FAILED_AGAINST_GOLDEN
 			# show first differences
-			diff "$GOLDEN/$n.$d" "$n.$d"  | head -40
+			echo "###### difference found in $n.$d ######"
+			diff "$GOLDEN/$d/$n.$d" "$n.$d"  | head -40
 		else
 			status=OK
 		fi

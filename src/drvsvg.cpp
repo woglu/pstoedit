@@ -298,7 +298,7 @@ constructBase,
 clippathid(0)
 
 {
-	outf << std::setprecision(5);
+	// outf << std::setprecision(5);
 	xaml = (strcmp(driverdesc.symbolicname, "xaml") == 0);
 
 	if (options->border_p < 0) {
