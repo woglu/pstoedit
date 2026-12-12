@@ -1,4 +1,4 @@
-EXTRA_DIST = runtests.sh
+EXTRA_DIST = runtests.sh lsan.supp
 
 # runs all examples with all drivers; see runtests.sh
 TESTS = runtests.sh

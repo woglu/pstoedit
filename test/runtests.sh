@@ -100,7 +100,9 @@ fi
 LD_LIBRARY_PATH="$top_builddir/src/.libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 ASAN_OPTIONS=${ASAN_OPTIONS:-detect_leaks=1}
 UBSAN_OPTIONS=${UBSAN_OPTIONS:-print_stacktrace=1}
-export PROG RUNTMP TIMEOUT_CMD LD_LIBRARY_PATH ASAN_OPTIONS UBSAN_OPTIONS
+# known leaks in third party libraries (see lsan.supp for the reasons)
+LSAN_OPTIONS=${LSAN_OPTIONS:-suppressions=$top_srcdir/test/lsan.supp:print_suppressions=0}
+export PROG RUNTMP TIMEOUT_CMD LD_LIBRARY_PATH ASAN_OPTIONS UBSAN_OPTIONS LSAN_OPTIONS
 
 if [ $# -gt 0 ]; then
 	DRIVERS="$*"
