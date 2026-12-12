@@ -35,6 +35,7 @@
 #include I_fstream
 #include I_stdio
 #include I_stdlib
+#include <iomanip>
 
 #if (defined(unix) || defined(__unix__) || defined(_unix) || defined(__unix) || defined (NetBSD) ) && !defined(DJGPP)
 #include <unistd.h>
@@ -297,48 +298,36 @@ constructBase,
 clippathid(0)
 
 {
-	if (strcmp(driverdesc.symbolicname, "xaml") == 0) {
-		xaml = true ; 
-	} else {
-		xaml = false;
-	}
+	outf << std::setprecision(5);
+	xaml = (strcmp(driverdesc.symbolicname, "xaml") == 0);
+
 	if (options->border_p < 0) {
 		errf << "border argument should be >= 0. Set to 0" << endl;
 		options->border_p = 0;
 	}
 	border =  (float) options->border_p * 0.01f;
 
-	if (xaml) {
+ 	if (xaml) {
 
 		outf << "<Page xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\">" << endl;
 		outf << " <Viewbox Stretch=\"Uniform\">" << endl;
 
 	} else {
-	if (options->standalone) {
-		outf << "<?xml version=\"1.0\" standalone=\"yes\"?>" << endl;
-	} else {
-		outf << "<?xml version=\"1.0\" standalone=\"no\"?>" << endl;
-	}
-	if (options->withDTD) {
-		if (options->localDTD) {
-			outf << "<!DOCTYPE svg SYSTEM \"svg-19990812.dtd\">" << endl;
+		if (options->standalone) {
+			outf << "<?xml version=\"1.0\" standalone=\"yes\"?>" << endl;
 		} else {
-#if 0
-			outf << "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG August 1999//EN\"" << endl;
-			outf << "\"http://www.w3.org/Graphics/SVG/svg-19990812.dtd\">" << endl;
-#else
-
-			outf << "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 20000802//EN\"" << endl;
-			outf << "\"http://www.w3.org/TR/2000/CR-SVG-20000802/DTD/svg-20000802.dtd\">" << endl;
-#endif
+			outf << "<?xml version=\"1.0\" standalone=\"no\"?>" << endl;
 		}
-	}
+		if (options->withDTD) {
+			if (options->localDTD) {
+				outf << "<!DOCTYPE svg SYSTEM \"svg-19990812.dtd\">" << endl;
+			} else {
+
+				outf << "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 20000802//EN\"" << endl;
+				outf << "\"http://www.w3.org/TR/2000/CR-SVG-20000802/DTD/svg-20000802.dtd\">" << endl;
+			}
+		}
 	} 
-#if 0
-	<?xml version = "1.0" standalone =
-		"no" ? ><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20000802//EN"
-		"http://www.w3.org/TR/2000/CR-SVG-20000802/DTD/svg-20000802.dtd" >
-#endif
 }
 
 drvSVG::~drvSVG()
