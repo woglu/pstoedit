@@ -83,9 +83,12 @@ if [ "$1" = "--one" ]; then
 		rc=$?
 		if [ $rc -ne 0 ]; then
 			status=FAILED_AGAINST_GOLDEN
-			# show first differences
-			echo "###### difference found in $n.$d ######"
-			diff "$GOLDEN/$d/$n.$d" "$n.$d"  | head -40
+			# keep the first differences (shown in the summary) and the result
+			# itself (e.g. to be used as new golden file) in the log directory.
+			# sed instead of head: head would stop early and make diff complain
+			# about a broken pipe if SIGPIPE is ignored (e.g. below make).
+			diff "$GOLDEN/$d/$n.$d" "$n.$d" 2>&1 | sed -n '1,40p' > "$RUNTMP/log/$d.$n.diff"
+			cp "$n.$d" "$RUNTMP/log/$d.$n.result"
 		else
 			status=OK
 		fi
@@ -188,6 +191,19 @@ if [ -n "$BAD" ]; then
 	echo "Problems (see $RUNTMP/log/<driver>.<example>.log):"
 	printf '%s\n' "$BAD" | sed -n '1,40p'
 	[ "$NBAD" -gt 40 ] && echo "... ($NBAD problems in total)"
+	# the first differences against the golden files (< golden file, > result of this run)
+	NDIFF=0
+	for df in "$RUNTMP"/log/*.diff; do
+		[ -f "$df" ] || continue
+		NDIFF=`expr $NDIFF + 1`
+		if [ "$NDIFF" -le 5 ]; then
+			echo "###### difference to golden file: `basename "$df" .diff` ######"
+			cat "$df"
+		fi
+	done
+	if [ "$NDIFF" -gt 5 ]; then
+		echo "... ($NDIFF results differ from the golden files - see $RUNTMP/log/*.diff and *.result)"
+	fi
 	exit 1
 fi
 exit 0

@@ -31,6 +31,17 @@ jobs:
       if: failure()
       run: |
         cat test/test-suite.log || true
+    - name: upload logs of make check runs
+      # all logs, the differences against the golden files (*.diff) and
+      # the results that differ (*.result)
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-logs-build
+        path: |
+          test/tmp/log
+          test/test-suite.log
+        if-no-files-found: ignore
     - name: make distcheck
       # the examples were already tested by "make check", so test only one driver here
       run: |
@@ -67,3 +78,12 @@ jobs:
       run: |
         cat test/test-suite.log || true
         for f in $(grep -l -E "runtime error:|Sanitizer" test/tmp/log/*.log 2>/dev/null | head -5); do echo "=== $f"; head -60 "$f"; done
+    - name: upload logs of failed runs
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-logs-sanitizers
+        path: |
+          test/tmp/log
+          test/test-suite.log
+        if-no-files-found: ignore
