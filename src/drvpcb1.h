@@ -2,7 +2,7 @@
 #define __drvPCB1_h
 
 /* 
-   drvPCB1.cpp : Hans-Jürgen Jahn    (Version 1.0  10.08.02)
+   drvPCB1.cpp : Hans-Juergen Jahn    (Version 1.0  10.08.02)
    implements output device for the conversion of a PCB layout
    in PostScript to engraving data.
    this code is derived from drvSAMPL.cpp, see text below
