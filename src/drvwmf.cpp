@@ -1416,7 +1416,7 @@ static DriverDescriptionT < drvWMF > D_wmf("wmf", "MS Windows Metafile", "","wmf
 										   true,	// backend supports text
 										   DriverDescription::imageformat::memoryeps,	// no support for PNG file images
 										   DriverDescription::opentype::noopen,	// we open output file ourselves
-										   false,	// if format supports multiple pages in one file (DEFINETELY not) 
+										   false,	// if format supports multiple pages in one file (DEFINITELY not) 
 										   false  /*clipping */ 
 										   );
 #endif
@@ -1439,7 +1439,7 @@ static DriverDescriptionT < drvWMF > D_emf("emf", "Enhanced MS Windows Metafile"
 										   true,	// backend supports text
 										   DriverDescription::imageformat::memoryeps,	// no support for PNG file images
 										   DriverDescription::opentype::noopen,	// we open output file ourselves
-										   false,	// if format supports multiple pages in one file (DEFINETELY not) 
+										   false,	// if format supports multiple pages in one file (DEFINITELY not) 
 										   false  /*clipping */
 										   );
  

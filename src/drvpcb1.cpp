@@ -1,5 +1,5 @@
 /*
-   drvPCB1.cpp : Hans-Jürgen Jahn    (Version 1.0  10.08.02)
+   drvPCB1.cpp : Hans-Juergen Jahn    (Version 1.0  10.08.02)
    this code is derived from drvSAMPL.cpp, see text below
 
    Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
@@ -371,7 +371,7 @@ bool drvPCB1::filledCircleOut()
    // Showtype == filled
    // first item "moveto", followed by four "curveto" 
    // the surrounding rectangle has equal width and height
-   // this is probably not sufficient to be sure that it is a cirle!
+   // this is probably not sufficient to be sure that it is a circle!
 
    if ( currentLineWidth()!=0 )
       return false;

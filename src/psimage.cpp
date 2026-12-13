@@ -240,7 +240,7 @@ unsigned char PSImage::getComponent(unsigned int x, unsigned int y, char numComp
 
 	assert(data != nullptr);
 	// all data in one row are filled up to by a multiple of 8
-	// see PS manual §4.10.2
+	// see PS manual section 4.10.2
 
 	// which position?
 	const long tmp = (long) bits * ncomp * width;

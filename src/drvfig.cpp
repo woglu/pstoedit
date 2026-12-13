@@ -157,7 +157,7 @@ loc_min_x(0), loc_max_x(0), loc_min_y(0), loc_max_y(0), glo_bbox_flag(0), loc_bb
 	currentDeviceHeight = options->depth_in_inches * 1200.0f ;
 	// We use objectId as depth value.
 	// We need this because editing will reorder objects of equal depth,
-	// which has an undesireable effect if objects overlap.
+	// which has an undesirable effect if objects overlap.
 	// Depth must be in the range 0..999 (FIG 3.1).
 	// If we have more than 1000 objects this will get negative and
 	// xfig will set negative depth values to zero.

@@ -112,7 +112,7 @@ void drvPDF::adjustbbox(float x, float y)
 	bb_ury = Max((int) y, bb_ury);
 }
 
-// the following two functions avoid unneccessary ET BT sequences
+// the following two functions avoid unnecessary ET BT sequences
 void drvPDF::starttext()
 {
 	if (!inTextMode) {

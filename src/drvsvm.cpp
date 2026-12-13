@@ -1051,7 +1051,7 @@ static DriverDescriptionT < drvSVM > D_svm("svm",
 										   true,	// backend supports text
 										   DriverDescription::imageformat::memoryeps,  // no support for PNG file images
 										   DriverDescription::opentype::normalopen, // we open output file ourselves
-										   false,	// if format supports multiple pages in one file (DEFINETELY not) 
+										   false,	// if format supports multiple pages in one file (DEFINITELY not) 
 										   true     // clipping
 										   );
  

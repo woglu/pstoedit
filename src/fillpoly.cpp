@@ -125,13 +125,13 @@ static const int octant_winding[9][9] = {
     { -0, -3,  1,  3, +0,  2, -1, -2,  0 }
 };
 
-enum inout {
+enum in_or_out {
     INSIDE   = 0,
     BOUNDARY = 1,
     OUTSIDE  = 2
 } ;
 
-static inout inside(const HPGL_Pt2 point[],
+static in_or_out inside(const HPGL_Pt2 point[],
                     const size_t points,
                     const double   x,
                     const double   y,

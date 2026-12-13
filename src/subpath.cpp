@@ -232,7 +232,7 @@ bool sub_path::point_inside(const Point & p) const
 		const double x4 = points[j].x();
 		const double y4 = points[j].y();
 
-		// Check wether the lines between (x1,y1)-(x2,y2) and
+		// Check whether the lines between (x1,y1)-(x2,y2) and
 		// (x3-y3)-(x4,y4) cross each other
 
 		// The system to solve is:

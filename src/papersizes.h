@@ -2,10 +2,10 @@
 enum  paperUnits { p_mm, p_in };
 struct PaperInfo {
 	paperUnits preferredunit;
-	double mmw;
-	double mmh;
-	double inw;
-	double inh;
+	double mm_w;
+	double mm_h;
+	double in_w;
+	double in_h;
 	const char * name;
 };
 

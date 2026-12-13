@@ -2,7 +2,7 @@
    drvPIC.cpp : This file is part of pstoedit
 
    Driver for PIC troff/groff drawing format
-   NOTE: primitve version, only supports lines and text
+   NOTE: primitive version, only supports lines and text
 
    Copyright (C) 1999 Egil Kvaleberg, egil_AT_kvaleberg.no
 

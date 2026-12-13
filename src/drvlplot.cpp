@@ -161,7 +161,7 @@
 #endif
 
 // new: define X missing for all systems - this make the whole lib much smaller and reduces the
-// prerequesites
+// prerequisites
 #define X_DISPLAY_MISSING
 #define NO_LIBPLOTTER_X_SUPPORT
 
@@ -191,7 +191,7 @@
 #endif
 #endif
 
-// create shortcuts to the libplotter drivers (see commmet at the bottom)
+// create shortcuts to the libplotter drivers (see comment at the bottom)
 #define WITHSHORTCUTS
 
 // Default page type.  This is the page for which, by default, we assume

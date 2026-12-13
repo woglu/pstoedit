@@ -966,8 +966,8 @@ void drvTK::open_page()
 			"	set Global(CurrentPageId) [expr $Global(CurrentPageId) + 1]" << endl;
 		const char * const unit = paperinfo->preferredunit == p_mm ? "c" : "i";
 		const double unitfactor = paperinfo->preferredunit == p_mm ? 0.1f : 1.0f; // need to write in cm not in mm
-		const double pwidth = paperinfo->preferredunit == p_mm ? paperinfo->mmw*unitfactor : paperinfo->inw;
-		const double pheight = paperinfo->preferredunit == p_mm ? paperinfo->mmh*unitfactor : paperinfo->inh;
+		const double pwidth = paperinfo->preferredunit == p_mm ? paperinfo->mm_w*unitfactor : paperinfo->in_w;
+		const double pheight = paperinfo->preferredunit == p_mm ? paperinfo->mm_h*unitfactor : paperinfo->in_h;
 
 		if (options->swapHW) { 
 			buffer << 

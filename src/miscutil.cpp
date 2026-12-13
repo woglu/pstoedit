@@ -469,7 +469,7 @@ TempFile::TempFile()
 
 TempFile::~TempFile()
 {
-	// cout << "detructed " << tempFileName << endl; 
+	// cout << "destroyed " << tempFileName << endl; 
 	close();
 	(void) remove(tempFileName);
 	delete [] tempFileName;

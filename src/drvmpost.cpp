@@ -69,7 +69,7 @@ constructBase,
 		" <wglunz35_AT_pstoedit.net>\n\n";
 
 	/*
-	 * Output some useful assignments and macro defintions
+	 * Output some useful assignments and macro definitions
 	 *
 	 * Thanks to S.J.Henriksen <eesjh_AT_ee.newcastle.edu.au> for the showtext
 	 * macro

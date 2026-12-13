@@ -288,13 +288,13 @@ void drvLATEX2E::show_text(const TextInfo & textinfo)
 // _ -> \_
 // & -> \&
 // $ -> \$  
-// 	Tritt auch manchmal mit veränderter Bedeutung als $$ auf: --> \$\$
+// 	Tritt auch manchmal mit veraenderter Bedeutung als $$ auf: --> \$\$
 // 
 // \ -> \textbackslash
 // ^ -> \textasciicircum
 // ~ -> \textasciitilde
 // 
-// Zusätzlich machen folgende Zeichen oft Probleme:
+// Zusaetzlich machen folgende Zeichen oft Probleme:
 // 
 // " -> \textquotedblright
 // ?`-> \textquestiondown

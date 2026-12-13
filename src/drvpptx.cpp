@@ -1590,7 +1590,7 @@ void drvPPTX::show_path()
   Point prevPoint;
   for (unsigned int e = 0; e < numberOfElementsInPath(); e++) {
     // Non-curves are handled by considering each knot in the
-    // bounding-box calcuation.
+    // bounding-box calculation.
     const basedrawingelement & elem = pathElement(e);
     const unsigned int numPoints = elem.getNrOfPoints();
     if (elem.getType() != curveto)
@@ -1604,7 +1604,7 @@ void drvPPTX::show_path()
 
     // Rather than attempt to compute the true bounding box of a
     // curve, we simply sample a large number of evenly spaced points
-    // along the curve for our bounding-box calcuation.  This is a lot
+    // along the curve for our bounding-box calculation.  This is a lot
     // easier and probably works in virtually all cases.
     if (elem.getType() == curveto) {
       const float numSamples = 100.0f;

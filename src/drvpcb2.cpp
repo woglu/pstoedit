@@ -196,13 +196,13 @@ void drvPCB2::show_path()
 			if (numberofvalidelements == 4) {
 				Point try1_p1, try1_p2, try2_p1, try2_p2, pad_p1, pad_p2, pad_p1_corr, pad_p2_corr;
 				double lensq, widsq, try1_lensq, try2_lensq; 
-				/* Try1: line in direcion of vertices 0->1 */
+				/* Try1: line in direction of vertices 0->1 */
 				try1_p1 = Point( (pathElement(1).getPoint(0).x() + pathElement(2).getPoint(0).x()) / 2,			
 								(pathElement(1).getPoint(0).y() + pathElement(2).getPoint(0).y()) / 2);
 				try1_p2 = Point( (pathElement(3).getPoint(0).x() + pathElement(0).getPoint(0).x()) / 2,
 								(pathElement(3).getPoint(0).y() + pathElement(0).getPoint(0).y()) / 2);
 				try1_lensq = sqr(try1_p1.x() - try1_p2.x()) + sqr(try1_p1.y() - try1_p2.y());
-				/* Try1: line in direcion of vertices 1->2 */
+				/* Try1: line in direction of vertices 1->2 */
 				try2_p1 = Point((pathElement(0).getPoint(0).x() + pathElement(1).getPoint(0).x()) / 2,
 								(pathElement(0).getPoint(0).y() + pathElement(1).getPoint(0).y()) / 2);
 				try2_p2 = Point((pathElement(2).getPoint(0).x() + pathElement(3).getPoint(0).x()) / 2,
@@ -221,7 +221,7 @@ void drvPCB2::show_path()
 					lensq = try2_lensq;
 					widsq = try1_lensq;
 				}
-				/* pcb adds line width to lenght. Subtract it. */
+				/* pcb adds line width to length. Subtract it. */
 				const double lwidth = sqrt(widsq);
 				const double lratio = sqrt(widsq/lensq/4);
 				pad_p1_corr = Point((float)(pad_p1.x() - lratio*(pad_p1.x()-pad_p2.x())),				

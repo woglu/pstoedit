@@ -304,7 +304,7 @@ const char *whichPI(ostream & errstream, int verbose, const char *gsregbase, con
           if (verbose) {
               errstream << " an explicit path was given - using : " << gsToUse << endl;
           }
-          // an explicit path is given as option already - this overrules everthing
+          // an explicit path is given as option already - this overrules everything
           return gsToUse;
       } 
   }

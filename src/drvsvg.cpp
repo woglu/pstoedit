@@ -23,7 +23,7 @@
 // TODO: width & height done
 // text ?? space:preserve ?? special characters (done), color, 
 // image (done)
-// merged pathes - how to set the stroke and the fill params seperately ?
+// merged paths - how to set the stroke and the fill params separately ?
 //  (is linewidth == 0 in case of pure fill ? -> turn linewithd of 0 -> nostroke)
 // add an option to select the DTD - done
 // check title, and fill-rule params.
@@ -195,7 +195,7 @@ const Symbolmapping Symbolmapping::symbolmapping[] = {
 	{"arrowup", 0xAD, "uarr", "&#8593;", Found},
 	{"arrowright", 0xAE, "rarr", "&#8594;", Found},
 	{"arrowdown", 0xAF, "darr", "&#8595;", Found},
-	{"degree", 0xB0, "??", "&#176;" /*"ø" */ , Found},
+	{"degree", 0xB0, "??", "&#176;" /* as with celsius */ , Found},
 	{"plusminus", 0xB1, "plusmn", "&#177;", Found},
 	{"second", 0xB2, "Prime", "&#8243;", Found},
 	{"greaterequal", 0xB3, "ge", "&#8805;", Found},
@@ -387,7 +387,7 @@ bool drvSVG::textIsWorthToPrint(const RSString& thetext) const
 
 void drvSVG::open_page()
 {
-	// const float framespace = 0.0f; //0.1f; // frame  for BB (as factor of height and witdth
+	// const float framespace = 0.0f; //0.1f; // frame  for BB (as factor of height and width
 	const BBox & bb = getCurrentBBox();
 	   
 	const RSString pagesize = getPageSize(); // returns "" if nothing is specified via -pagesize
@@ -400,8 +400,8 @@ void drvSVG::open_page()
 	} else {
 	if (paperinfo) {
 		const char * const unit = paperinfo->preferredunit == p_mm ? "mm" : "in";
-		const double pwidth = paperinfo->preferredunit == p_mm ? paperinfo->mmw : paperinfo->inw;
-		const double pheight = paperinfo->preferredunit == p_mm ? paperinfo->mmh : paperinfo->inh;
+		const double pwidth = paperinfo->preferredunit == p_mm ? paperinfo->mm_w : paperinfo->in_w;
+		const double pheight = paperinfo->preferredunit == p_mm ? paperinfo->mm_h : paperinfo->in_h;
 		outf << "<svg" <<
 		" width=\""  << pwidth  << unit << "\"" <<
 		" height=\"" << pheight << unit << "\"";

@@ -1158,13 +1158,13 @@ To get the pre 8.00 behaviour, either use -dNOEPS or run the file with (filename
 				inFileStream << ") def" << endl;
 
 				if (generalOptions.nameOfIncludeFile.value.length()) {
-					ifstream filetest(generalOptions.nameOfIncludeFile.value.c_str());
-					if (!filetest) {
+					ifstream file_test(generalOptions.nameOfIncludeFile.value.c_str());
+					if (!file_test) {
 						errstream << "Could not open file " <<
 							generalOptions.nameOfIncludeFile.value << " for inclusion" << endl;
 						return 1;
 					}
-					filetest.close();
+					file_test.close();
 					inFileStream << "/pstoedit.nameOfIncludeFile  (";
 					writeFileName(inFileStream, generalOptions.nameOfIncludeFile.value.c_str());
 					inFileStream << ") def" << endl;
@@ -1411,7 +1411,7 @@ To get the pre 8.00 behaviour, either use -dNOEPS or run the file with (filename
 #endif
 				if (drivername == "ps2ai") {
 					// ps2ai needs special headers
-					commandline.addarg(gsinfilename.c_str());	// the first time to set the paramters for ps2ai.ps
+					commandline.addarg(gsinfilename.c_str());	// the first time to set the parameters for ps2ai.ps
 					commandline.addarg("ps2ai.ps");
 					commandline.addarg(gsinfilename.c_str());	// again, but this time it'll run the conversion
 				} else {

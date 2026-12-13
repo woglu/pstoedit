@@ -355,7 +355,7 @@ bool drvbase::pathsCanBeMerged(const PathInfo & path1, const PathInfo & path2) c
 		return true;
 	} else {
 		if (verbose)
-			errf << "Paths are not mergable:" <<
+			errf << "Paths are not mergeable:" <<
 				" PI1 st " << (int) path1.currentShowType <<
 				" PI1 lt " << (int) path1.currentLineType <<
 				" PI1 el " << path1.numberOfElementsInPath <<
