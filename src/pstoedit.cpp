@@ -488,6 +488,17 @@ int pstoedit(int argc, const char *const argv[], ostream & errstream,
 		" : Copyright (C) 1993 - 2026 Wolfgang Glunz\n";
 	}
 
+	// some syntax checks for string options
+
+	// check that pagenumberformat contains only numbers
+        for (auto &ch : generalOptions.pagenumberformat()) {
+		if (!isdigit(ch)) {
+			cerr << "Illegal character '" << ch << "'in pagenumberformat option - only digits are allowed." << endl;
+			return 1;
+		}
+	}
+
+
 	//  handling of derived parameters
 
 	closerObject.fromgui = (bool)generalOptions.fromgui;
