@@ -12,6 +12,10 @@ if [ ! -f /usr/share/aclocal/ax_cxx_compile_stdcxx_0x.m4 ]; then
 	exit 1
 fi
 
+if [ ! -d m4 ]; then
+	mkdir m4
+fi
+
 LANG=C
 export LANG
 autoreconf --force --install --warnings=all $*
