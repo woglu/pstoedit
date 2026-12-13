@@ -108,7 +108,7 @@ private:
         enum {F_WINDOWS, F_NATIVE, F_THEME} font_type;
         const char * pt2emu(float x_bp, float y_bp,
                             long int xshift_emu=0, long int yshift_emu=0,
-                            RSString x_name="x", RSString y_name="y",
+                            const RSString& x_name="x", const RSString& y_name="y",
                             bool scaleOnly=false) const;
 
         static long int bp2emu (float bp); // implemented in cpp file because it used lroundf which is not visible from h file

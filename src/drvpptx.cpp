@@ -1327,7 +1327,7 @@ long int drvPPTX::bp2emu (float bp) {
 
 const char * drvPPTX::pt2emu(float x_bp, float y_bp,
                              long int xshift_emu, long int yshift_emu,
-                             RSString x_name, RSString y_name,
+                             const RSString& x_name, const RSString& y_name,
                              bool scaleOnly) const
 {
   // Convert a PostScript (x, y) coordinate (in big points with its
