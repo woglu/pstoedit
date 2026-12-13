@@ -116,7 +116,7 @@ public:
 	//lint -esym(1540,OptionBase::flag) // not freed
 	//lint -esym(1540,OptionBase::description) // not freed
 	const char * const flag;		// -bf
-	const char * const argname;     // a meaningfull name of the argument (if not a boolean option)
+	const char * const argname;     // a meaningful name of the argument (if not a boolean option)
 	const unsigned int propsheet;	        // the number of the propertysheet to place this option on
 	const char * const description;	// help text
 	const char * const TeXhelp; // the long documentation. Will be generated into the overall .tex documentation.

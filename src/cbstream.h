@@ -3,7 +3,7 @@
 /* 
 
    callbackBuffer : This file is part of pstoedit
-   streambuf that writes the data to a user defineable call back function
+   streambuf that writes the data to a user definable call back function
 
    Copyright (C) 1998 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 

@@ -602,7 +602,7 @@ public:
 	// or it can just set the ctorOK to false.
 	virtual bool driverOK() const { return ctorOK; } // some  
 
-	// needed to check for pseude drivers which do not have a real backend
+	// needed to check for pseudo drivers which do not have a real backend
 	// but instead just do the job in the gs frontend.
 	virtual bool withbackend() const { return true; }
 
@@ -719,8 +719,8 @@ private:
 
 
 enum  Dtype {moveto, lineto, closepath, curveto};
-// closepath is only generated if backend supportes subpaths
-// curveto   is only generated if backend supportes it
+// closepath is only generated if backend supports subpaths
+// curveto   is only generated if backend supports it
 
 //lint -esym(1769,basedrawingelement)
 	// default ctor sufficient since no members anyway

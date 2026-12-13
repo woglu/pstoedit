@@ -5,7 +5,7 @@
    drvooxml.h : This file is part of pstoedit
    Backend for Office Open XML files
    Contributed by: Scott Pakin <scott+ps2ed_AT_pakin.org>
-   Thie code uses the libzip library from https://libzip.org
+   This code uses the libzip library from https://libzip.org
 
    Copyright (C) 1993 - 2024 Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
