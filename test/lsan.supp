@@ -10,4 +10,7 @@
 # ImageMagick/FreeType, pstoedit has no way to free it.
 # TODO: remove when fixed upstream (check with newer ImageMagick/FreeType).
 # See:  https://github.com/ImageMagick/ImageMagick/issues/9189
+# Seems to be a problem in libfreetype 2.14
+# See:  https://gitlab.freedesktop.org/freetype/freetype/-/commit/e7d2cc6466d048b54aed94012e3ff3bf57e08c53
+# Probably fixed in newer versions of libfreetype
 leak:FT_Glyph_To_Bitmap
