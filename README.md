@@ -41,7 +41,7 @@ The configure script checks for the availability of several third party componen
 * libemf for enhanced windows metafiles (apt name libemf-dev, openSUSE name libEMF-devel) - Optional. Needed for the EMF backend.
 * ImageMagick/GraphicsMagick for Magic drivers - Optional. Provides access to drivers provided by ImageMagick/GraphicsMagick.
 
-see also the [recommended packages](doc/pstoedit.linux.prerequisites.md)
+see also the recommended packages for [Linux](doc/pstoedit.linux.prerequisites.md) and [macOS](doc/pstoedit.macos.prerequisites.md)
 
 
 ### Run time Dependencies
@@ -60,6 +60,16 @@ To build pstoedit from source code run
 from the root directory of the project.
 The first command will first update all the autotools related files needed by the subsequent configure and make.
 pstoedit still uses the classical autotools instead of Cmake and the like.
+
+### Installation in macOS
+
+Install the prerequisites with Homebrew (see [recommended packages](doc/pstoedit.macos.prerequisites.md)), then run
+```bash
+  sh autogen.sh
+  ./configure CPPFLAGS="-I$(brew --prefix)/include" LDFLAGS="-L$(brew --prefix)/lib"
+  make; make install
+```
+from the root directory of the project.
 
 ### Cleanup after build
 
