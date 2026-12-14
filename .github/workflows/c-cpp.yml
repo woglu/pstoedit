@@ -11,7 +11,14 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04 at the moment) and the previous LTS release (older
+    # Ghostscript, ImageMagick and compiler). The golden files with embedded
+    # images are only compared if the Ghostscript version matches (test/golden/GS_VERSION).
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
 
     steps:
     - uses: actions/checkout@v4
@@ -37,7 +44,7 @@ jobs:
       if: failure()
       uses: actions/upload-artifact@v4
       with:
-        name: test-logs-build
+        name: test-logs-build-${{ matrix.os }}
         path: |
           test/tmp/log
           test/test-suite.log
