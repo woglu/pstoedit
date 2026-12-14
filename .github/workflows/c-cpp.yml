@@ -89,12 +89,9 @@ jobs:
         if-no-files-found: ignore
 
   # Build and test on macOS with the dependencies from Homebrew (https://brew.sh).
-  # This job is experimental: continue-on-error means that a failure here does
-  # not mark the whole workflow as failed. Remove that line when the job is stable.
   macos:
 
     runs-on: macos-latest
-    continue-on-error: true
     timeout-minutes: 45
 
     steps:
