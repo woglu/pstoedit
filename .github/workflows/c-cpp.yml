@@ -114,14 +114,8 @@ jobs:
         mkdir -p "$HOME/bin"
         ln -sf "$(brew --prefix coreutils)/bin/gtimeout" "$HOME/bin/timeout"
         echo "$HOME/bin" >> "$GITHUB_PATH"
-    - name: autoreconf
-      # autogen.sh looks for the m4 files in /usr/share/aclocal (Linux), but
-      # Homebrew installs them below its own prefix, so autoreconf is called directly
-      run: |
-        export LIBTOOLIZE=glibtoolize
-        export ACLOCAL_PATH="$(brew --prefix)/share/aclocal"
-        mkdir -p m4
-        autoreconf --force --install --warnings=all
+    - name: autogen
+      run: sh autogen.sh
     - name: configure
       run: ./configure --disable-docs CPPFLAGS="-I$(brew --prefix)/include" LDFLAGS="-L$(brew --prefix)/lib"
     - name: make
