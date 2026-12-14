@@ -1034,7 +1034,7 @@ void drvPPTX::get_font_props(const TextInfo & textinfo,
   else
     panose_vals[4] = 3;   // "Modern"
   char panose_str[21];
-  sprintf(panose_str, "%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x",
+  sprintf_s(TARGETWITHSIZE(panose_str), "%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x",
           panose_vals[0], panose_vals[1], panose_vals[2], panose_vals[3],
           panose_vals[4], panose_vals[5], panose_vals[6], panose_vals[7],
           panose_vals[8], panose_vals[9]);
@@ -1114,7 +1114,7 @@ void drvPPTX::eot2texinfo(const string& eotfilename, TextInfo & textinfo)
   // Concatenate the PANOSE data to the font name so get_font_props()
   // can extract and process it.
   char panose_str[22];
-  sprintf(panose_str, ",%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x",
+  sprintf_s(TARGETWITHSIZE(panose_str), ",%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x",
           panose_vals[0], panose_vals[1], panose_vals[2],
           panose_vals[3], panose_vals[4], panose_vals[5],
           panose_vals[6], panose_vals[7], panose_vals[8],
@@ -1339,11 +1339,11 @@ const char * drvPPTX::pt2emu(float x_bp, float y_bp,
   static char emuString[100];   // Should be more than enough in practice
 
   if (scaleOnly)
-    sprintf(emuString, "%s=\"%ld\" %s=\"%ld\"",
+    sprintf_s(TARGETWITHSIZE(emuString), "%s=\"%ld\" %s=\"%ld\"",
             x_name.c_str(), bp2emu(x_bp),
             y_name.c_str(), bp2emu(y_bp));
   else
-    sprintf(emuString, "%s=\"%ld\" %s=\"%ld\"",
+    sprintf_s(TARGETWITHSIZE(emuString), "%s=\"%ld\" %s=\"%ld\"",
             x_name.c_str(), xtrans(x_bp) + xshift_emu,
             y_name.c_str(), ytrans(y_bp) + yshift_emu);
   return emuString;

@@ -3977,7 +3977,7 @@ void PSFrontEnd::yylexcleanup()
 #else
 	yy_delete_buffer( yy_current_buffer );
 
-// reset the global initialized statics to their initial value
+// reset the global initialized static variables to their initial value
 // so the lexer can be called again.
 	yy_c_buf_p	= (char *) 0;
 	yy_init		= 1;	/* whether we need to initialize */

@@ -181,6 +181,7 @@
 // for MS VS 8 (== cl version 14) we can use the new secure *_s string functions
 // for other systems we have to "emulate" them
 #define TARGETWITHLEN(str,len) str,len
+#define TARGETWITHSIZE(str) str,sizeof(str)
 
 // MSVC moans: 'open': The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name: _open. See online help for details.
 
@@ -269,9 +270,11 @@ static inline void strcat_s(char * de, size_t de_size, const char *  so) {
 #ifdef HAVE_SNPRINTF
 	#define sprintf_s snprintf
 	#define TARGETWITHLEN(str,len) str,len
+	#define TARGETWITHSIZE(str) str,sizeof(str)
 #else
 	#define sprintf_s sprintf
 	#define TARGETWITHLEN(str,len) str
+	#define TARGETWITHSIZE(str) str
 #endif
 
 // sscanf_s requires a size argument for output strings, unless we use "to-string", we can use sscanf
