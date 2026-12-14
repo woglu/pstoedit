@@ -1,4 +1,4 @@
-EXTRA_DIST=changelog.htm pstoedit.tex pstoedit.trans pstoedit.linux.prerequisites.md pstoedit.macos.prerequisites.md  
+EXTRA_DIST=changelog.htm pstoedit.tex pstoedit.trans pstoedit.linux.prerequisites.md pstoedit.macos.prerequisites.md
 #
 # Include these in dist tarball in case target does not have LaTeX (pdflatex) or latex2man.
 # See "if DOCS" conditional below, and option ./configure --enable-docs=no
