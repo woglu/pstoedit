@@ -37,7 +37,7 @@
 #include I_stdlib
 #include <iomanip>
 
-#if (defined(unix) || defined(__unix__) || defined(_unix) || defined(__unix) || defined (NetBSD) ) && !defined(DJGPP)
+#if (defined(unix) || defined(__unix__) || defined(_unix) || defined(__unix) || defined (__APPLE__) || defined (NetBSD) ) && !defined(DJGPP)
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/stat.h>
