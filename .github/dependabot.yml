@@ -1,0 +1,18 @@
+# Dependabot keeps the GitHub Actions used in .github/workflows up to date.
+# It opens a pull request when a newer version of an action (e.g. actions/checkout)
+# is available. Dependabot cannot track the C/C++ libraries of pstoedit (libzip,
+# ImageMagick, ...), because they are installed with apt/Homebrew and not described
+# in a manifest file of a package manager that Dependabot supports.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "CI"
+    # all updates of one run in a single pull request
+    groups:
+      github-actions:
+        patterns:
+          - "*"
