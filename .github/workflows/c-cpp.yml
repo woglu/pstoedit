@@ -21,7 +21,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: install dependencies
       run: |
         sudo apt-get update
@@ -42,7 +42,7 @@ jobs:
       # all logs, the differences against the golden files (*.diff) and
       # the results that differ (*.result)
       if: failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: test-logs-build-${{ matrix.os }}
         path: |
@@ -67,7 +67,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: install dependencies
       run: |
         sudo apt-get update
@@ -87,7 +87,7 @@ jobs:
         for f in $(grep -l -E "runtime error:|Sanitizer" test/tmp/log/*.log 2>/dev/null | head -5); do echo "=== $f"; head -60 "$f"; done
     - name: upload logs of failed runs
       if: failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: test-logs-sanitizers
         path: |
@@ -102,7 +102,7 @@ jobs:
     timeout-minutes: 45
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: install dependencies (Homebrew)
       run: |
         brew install autoconf automake libtool pkg-config autoconf-archive ghostscript coreutils
@@ -127,7 +127,7 @@ jobs:
       run: cat test/test-suite.log || true
     - name: upload logs of make check runs
       if: failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: test-logs-macos
         path: |
