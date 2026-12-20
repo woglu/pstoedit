@@ -93,10 +93,7 @@ stamp-h1
 /QT/PstoeditQtGui/.qmake.stash
 /QT/PstoeditQtGui/Makefile.qt
 /QT/PstoeditQtGui/PstoeditQtGui
-/QT/PstoeditQtGui/moc_PstoeditQtGui.cpp
-/QT/PstoeditQtGui/moc_predefs.h
-/QT/PstoeditQtGui/qrc_PstoeditQtGui.cpp
-/QT/PstoeditQtGui/ui_PstoeditQtGui.h
+/QT/PstoeditQtGui/build
 
 /msvc/
 /src/version.h

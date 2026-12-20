@@ -27,6 +27,13 @@ QMAKE_CXXFLAGS += $$(CXXFLAGS)
 
 INCLUDEPATH += ../../src
 
+DESTDIR     = $$OUT_PWD
+OBJECTS_DIR = $$OUT_PWD/build/obj
+MOC_DIR     = $$OUT_PWD/build/moc
+RCC_DIR     = $$OUT_PWD/build/rcc
+UI_DIR      = $$OUT_PWD/build/ui
+
+
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
