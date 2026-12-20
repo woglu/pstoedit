@@ -1,5 +1,5 @@
 <RCC>
-  <qresource prefix="PstoeditQtGui">
-    <file>pstoeditlogo-medium.ico</file>
-  </qresource>
+    <qresource prefix="/PstoeditQtGui">
+        <file>pstoeditlogo-medium.ico</file>
+    </qresource>
 </RCC>

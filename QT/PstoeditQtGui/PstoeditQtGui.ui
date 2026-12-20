@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1013</width>
-    <height>490</height>
+    <height>508</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -63,8 +63,8 @@
             <rect>
              <x>0</x>
              <y>0</y>
-             <width>969</width>
-             <height>368</height>
+             <width>967</width>
+             <height>372</height>
             </rect>
            </property>
            <layout class="QHBoxLayout" name="horizontalLayout_2">
@@ -87,7 +87,7 @@
      <x>0</x>
      <y>0</y>
      <width>1013</width>
-     <height>22</height>
+     <height>33</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuHelp">
@@ -106,6 +106,8 @@
      <string>File</string>
     </property>
     <addaction name="actionSelectFiles"/>
+    <addaction name="actionSave_options_to_file"/>
+    <addaction name="actionLoad_options_from_file"/>
     <addaction name="actionQuit"/>
    </widget>
    <addaction name="menuFile"/>
@@ -158,6 +160,16 @@
   <action name="actionGet_Support_or_open_a_Ticket">
    <property name="text">
     <string>Get Support or open a Ticket</string>
+   </property>
+  </action>
+  <action name="actionSave_options_to_file">
+   <property name="text">
+    <string>Save options to file</string>
+   </property>
+  </action>
+  <action name="actionLoad_options_from_file">
+   <property name="text">
+    <string>Load options from file</string>
    </property>
   </action>
  </widget>

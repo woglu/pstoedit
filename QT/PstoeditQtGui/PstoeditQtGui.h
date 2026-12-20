@@ -73,10 +73,10 @@ public:
     }
 	virtual void transferValueToGUI() {
         const QString value = GetValueOfOption(theOption);
-	//	theWidget->setText(GetValueOfOption(theOption));
+	    theWidget->setText(GetValueOfOption(theOption));
 	}
 private:
-    const QLineEdit* const theWidget;
+    QLineEdit* const theWidget;
 };
 
 class ComboBoxToOption : public WidgetToOptionBase {
@@ -118,6 +118,7 @@ private:
     int  createOptionTab(ProgramOptions* options, int sheet, const char* const sheetName, const char * anchorprefix);
     void transferOptionValuesFromGui();
 	void transferOptionValuesToGui();
+    void transferOptionValueToGui(OptionBase* option);
     void removeTabFromMappingTable(int tab_to_be_removed);
     
     int  runConversion();

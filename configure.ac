@@ -5,7 +5,7 @@ dnl Adapting automake
 dnl By Masatake YAMATO<jet _AT_ gyve.org>
 
 dnl Initialize Autoconf. 
-AC_INIT([pstoedit],[4.4],[wglunz35_AT_pstoedit.net],[],[http://www.pstoedit.com])
+AC_INIT([pstoedit],[4.5],[wglunz35_AT_pstoedit.net],[],[http://www.pstoedit.com])
 
 
 AC_ARG_ENABLE([check_for_gs],
