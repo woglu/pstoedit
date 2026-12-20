@@ -2,7 +2,7 @@
    miscutil.cpp : This file is part of pstoedit
    misc utility functions
 
-   Copyright (C) 1998 - 2024  Wolfgang Glunz, wglunz35_AT_pstoedit.net
+   Copyright (C) 1998 - 2026  Wolfgang Glunz, wglunz35_AT_pstoedit.net
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -138,15 +138,13 @@ static char *tempnam(const char *, const char *pfx)
 }
 #endif
 
-// #define BUGGYTEMPNAM
 
 #if (defined(__mips) && defined(__sgi))
 #define strdup cppstrdup
 #endif
 
-#if (defined(DJGPP) && defined(BUGGYTEMPNAM)) || (defined(__mips) && defined(__sgi))
-// tempnam under DJGPP behaves different than on all other systems
-// and Irix doesn't seem to have tempnam
+#if (defined(__mips) && defined(__sgi))
+// Irix doesn't seem to have tempnam
 char *tempnam(const char *, const char *pfx)
 {
 	return strdup(tmpnam(0));
@@ -496,22 +494,10 @@ ifstream & TempFile::asInput()
 
 void TempFile::close()
 {
-//#ifdef HAVE_IS_OPEN
-//#define IS_OPEN(file) file.is_open()
-//#else
-//#define IS_OPEN(file) file
-//#endif
-// commented, since it also works portably if we call clear()
-
-//  if (IS_OPEN(inFileStream))  {
 	inFileStream.close();
-//      if (inFileStream.fail()) cerr << "closing inFileStream failed " << endl;
-//  }
 	inFileStream.clear();
-//  if (IS_OPEN(outFileStream))  {
+
 	outFileStream.close();
-//      if (outFileStream.fail()) cerr << "closing outFileStream  failed " << endl;
-//  }
 	outFileStream.clear();
 }
 
@@ -622,6 +608,14 @@ DLLEXPORT RSString getOutputFileNameFromPageNumber(const char * const outputFile
 	} else  {
 		const size_t size = strlen(outputFileTemplate) + 30;
 		std::unique_ptr<char[]> newname ( new char[ size ]);
+
+		// check that pagenumberformatOption contains only numbers
+		for (auto& ch : pagenumberformatOption) {
+			if (!isdigit(ch)) {
+				cerr << "Illegal character '" << ch << "'in pagenumberformatOption parameter - only digits are allowed." << endl;
+				exit(1);
+			}
+		}
 
 		RSString formatting("%");
 		formatting += pagenumberformatOption;

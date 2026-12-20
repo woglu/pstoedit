@@ -491,7 +491,7 @@ int pstoedit(int argc, const char *const argv[], ostream & errstream,
 	// some syntax checks for string options
 
 	// check that pagenumberformat contains only numbers
-        for (auto &ch : generalOptions.pagenumberformat()) {
+    for (auto &ch : generalOptions.pagenumberformat()) {
 		if (!isdigit(ch)) {
 			cerr << "Illegal character '" << ch << "'in pagenumberformat option - only digits are allowed." << endl;
 			return 1;
@@ -1133,9 +1133,6 @@ To get the pre 8.00 behaviour, either use -dNOEPS or run the file with (filename
 
 				inFileStream << "/pstoedit.replacementfont (" << generalOptions.replacementfont.value << ") def" << endl;
 				gsout = full_qualified_tempnam("psout");
-				// assert((gsin != gsout) && ("You seem to have a buggy version of tempnam" != 0));
-				// tempnam under older version of DJGPP are buggy
-				// see search for BUGGYTEMPNAME in this file !!
 				if (generalOptions.nameOfOutputFile) {
 					inFileStream << "/pstoedit.targetoutputfile (";
 					writeFileName(inFileStream, generalOptions.nameOfOutputFile);
