@@ -487,7 +487,7 @@ void PstoeditQtGui::startConversion() {
 		logStream << "Running conversion of  " << infile_string.c_str() << endl;
 		future_for_conversion = QtConcurrent::run(&PstoeditQtGui::runConversion, this);
 		const int res = future_for_conversion.result();
-		logStream << "Finshed conversion of  " << infile_string.c_str() << " into " << outfile_string.c_str() << (res ? " with errors." : "") << endl;
+		logStream << "Finished conversion of  " << infile_string.c_str() << " into " << outfile_string.c_str() << (res ? " with errors." : "") << endl;
 		if (progress.wasCanceled() || !continue_conversion) {
 			break;
 		}

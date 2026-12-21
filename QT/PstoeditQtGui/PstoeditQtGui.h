@@ -133,7 +133,7 @@ private:
     void getInputFiles();
   
   
-    // Actions used in menues
+    // Actions used in menus
     void OpenGUIHelpDocument() const;
     void About() ;
     void SupportPstoeditDevelopmentandMaintenance() const;
