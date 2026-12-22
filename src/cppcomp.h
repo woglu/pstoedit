@@ -284,6 +284,7 @@ static inline void strcat_s(char * de, size_t de_size, const char *  so) {
 #define sscanf_s sscanf
 
 #endif
+//end else if Windows
 //}
 
 // used to eliminate compiler warnings about unused parameters

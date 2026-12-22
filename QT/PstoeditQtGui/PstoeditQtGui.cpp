@@ -120,7 +120,7 @@ void PstoeditQtGui::fillTabWithOptions(int new_tab_index, ProgramOptions* option
 {
 	QWidget* cur_sheet = ui.tabWidget->widget(new_tab_index);
 	if (cur_sheet) {
-		const unsigned int nrOfOptions = options->numberOfOptions();
+		const unsigned int nrOfOptions = (unsigned int)(options->numberOfOptions());
 		//	logStream << "nr of options: " << nrOfOptions << endl;
 		for (unsigned int i = 0; i < nrOfOptions; i++) {
 			OptionBase* iterator = options->iThOption(i);
@@ -368,8 +368,7 @@ void PstoeditQtGui::quit() {
 
 void PstoeditQtGui::updateOutputSuffixAndDriverSpecificOptionTab() {
 	const QString selectedFormat = formatSelector->currentText();
-	char tmpbuf[100];
-	std::strncpy(tmpbuf, selectedFormat.toStdString().c_str(), 99);
+	char* tmpbuf = cppstrdup(selectedFormat.toStdString().c_str());
 	char* colon2 = std::strrchr(tmpbuf, separatorInFormalList);
 	colon2++; // skip blank
 	*colon2 = '.';
@@ -393,6 +392,7 @@ void PstoeditQtGui::updateOutputSuffixAndDriverSpecificOptionTab() {
 		//driverOptions->showhelp(logStream, false, false);
 		driverSpecificOptionTab = createOptionTab(driverOptions, -1 /* means show all types */, "Driver specific options", driverName);
 	}
+	delete[] tmpbuf;
 }
 
 void PstoeditQtGui::getInputFiles() {
@@ -462,12 +462,12 @@ void PstoeditQtGui::startConversion() {
 		const QString selectedFormat = formatSelector->currentText();
 		//logStream << "format option from Combo Box has value " << selectedFormat.toStdString().c_str() << endl;
 		// if not set inside the generic dialog text field use the Combo Box value
-		char tmpbuf[100];
-		std::strncpy(tmpbuf, selectedFormat.toStdString().c_str(), 99);
+		char* tmpbuf = cppstrdup(selectedFormat.toStdString().c_str());
 		char* colon = std::strchr(tmpbuf, separatorInFormalList);
 		*colon = '\0';// copy part up to first '|'
 		//logStream << "tmpbuf is '" << tmpbuf << "'" << endl;
 		formatOption->copyValueFromString(tmpbuf);
+		delete[] tmpbuf;
 	}
 
 	if (verbose) {
