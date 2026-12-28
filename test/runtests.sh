@@ -18,6 +18,8 @@
 #   SANITIZER  ASAN/LSAN/UBSAN report found in the output of the run
 #   FAILED_AGAINST_GOLDEN  the result differs from the file in test/golden
 #   OK_NOGOLDEN  like OK, but the result could not be compared with the golden file
+#   OK_ROUNDING  like OK, but the result differs from the golden file in the
+#              last printed digit of some numbers (see below)
 #   OK_EXCLUDED  like OK, but the result is listed in test/golden/EXCLUDE
 #              and therefore not compared with the golden file
 #              (embedded PNG made with a different Ghostscript version, see below)
@@ -28,8 +30,14 @@
 # such an image are only compared if the installed Ghostscript has the version
 # listed in test/golden/GS_VERSION. Everything else is always compared.
 #
-# Some results cannot be compared byte by byte, e.g. because the last digit of
-# some coordinates differs between machines. Such results can be listed in
+# The last printed digit of some numbers can differ between machines (e.g. on
+# i386, presumably due to the extra precision of x87 floating point). So if the
+# result is not byte by byte identical to the golden file, it is compared again with a
+# tolerance: numbers with a decimal point may differ by one unit in their last
+# printed digit, everything else must be identical. Such a result is reported
+# as OK_ROUNDING.
+#
+# Some results cannot be compared at all. Such results can be listed in
 # test/golden/EXCLUDE, one <driver>/<example> per line (e.g. svg/spiral).
 # Everything after a # is a comment. The runs are still done and checked for
 # errors, only the comparison with the golden file is skipped.
@@ -47,6 +55,66 @@ is_excluded() {
 		*" $1 "*) return 0 ;;
 	esac
 	return 1
+}
+
+# numcmp golden result: true if the two files are equal, except that numbers
+# may differ by one unit in the last printed digit (e.g. 93.6015 vs 93.6016).
+# This does not apply if both are integers: those must be identical.
+# Digits that are part of a name (e.g. a color #ff0400 or an id clip1) are
+# compared as text.
+numcmp() {
+	awk -v other="$2" '
+	# split line s into numbers and text, into arrays tok and isnum; return count
+	function tokenize(s, tok, isnum,   n, pre, c) {
+		n = 0
+		pre = ""
+		while (match(s, /-?[0-9]+(\.[0-9]+)?|-?\.[0-9]+/)) {
+			c = (RSTART > 1) ? substr(s, RSTART - 1, 1) : ""
+			if (c ~ /[A-Za-z0-9_#.]/ || substr(s, RSTART + RLENGTH, 1) ~ /[A-Za-z0-9_#.eE]/) {
+				# part of a name, or a number in exponent notation: text
+				pre = pre substr(s, 1, RSTART + RLENGTH - 1)
+			} else {
+				tok[++n] = pre substr(s, 1, RSTART - 1); isnum[n] = 0
+				tok[++n] = substr(s, RSTART, RLENGTH); isnum[n] = 1
+				pre = ""
+			}
+			s = substr(s, RSTART + RLENGTH)
+		}
+		tok[++n] = pre s; isnum[n] = 0
+		return n
+	}
+	function decimals(x,   i) {
+		i = index(x, ".")
+		return i ? length(x) - i : 0
+	}
+	{
+		if ((getline line < other) <= 0) { exit 1 }
+		if ($0 == line) { next }
+		na = tokenize($0, a, an)
+		nb = tokenize(line, b, bn)
+		if (na != nb) { exit 1 }
+		for (i = 1; i <= na; i++) {
+			if (an[i] != bn[i]) { exit 1 }
+			if (!an[i]) {
+				if (a[i] != b[i]) { exit 1 }
+				continue
+			}
+			da = decimals(a[i]); db = decimals(b[i])
+			if (da == 0 && db == 0) {
+				# integers (e.g. a font size) must be identical
+				if (a[i] != b[i]) { exit 1 }
+				continue
+			}
+			unit = 1
+			for (k = (da > db ? da : db); k > 0; k--) { unit /= 10 }
+			diff = a[i] - b[i]
+			if (diff < 0) { diff = -diff }
+			if (diff > unit * 1.000001) { exit 1 }
+		}
+	}
+	END {
+		if ((getline line < other) > 0) { exit 1 }
+	}' "$1"
 }
 
 # --- single run (called via xargs) ------------------------------------------
@@ -81,7 +149,10 @@ if [ "$1" = "--one" ]; then
 		# we have a result to compare against
 		cmp "$GOLDEN/$d/$n.$d" "$n.$d"  >> "$log" 2>&1
 		rc=$?
-		if [ $rc -ne 0 ]; then
+		if [ $rc -ne 0 ] && numcmp "$GOLDEN/$d/$n.$d" "$n.$d"; then
+			# only the last digit of some numbers differs
+			status=OK_ROUNDING
+		elif [ $rc -ne 0 ]; then
 			status=FAILED_AGAINST_GOLDEN
 			# keep the first differences (shown in the summary) and the result
 			# itself (e.g. to be used as new golden file) in the log directory.
@@ -175,6 +246,10 @@ cat "$RUNTMP"/status/* | cut -d' ' -f1 | sort | uniq -c
 EXCLUDED=`grep -l '^OK_EXCLUDED' "$RUNTMP"/status/* | wc -l`
 if [ "$EXCLUDED" -gt 0 ]; then
 	echo "Note: $EXCLUDED comparison(s) with golden files skipped (OK_EXCLUDED): listed in test/golden/EXCLUDE."
+fi
+ROUNDING=`grep -l '^OK_ROUNDING' "$RUNTMP"/status/* | wc -l`
+if [ "$ROUNDING" -gt 0 ]; then
+	echo "Note: $ROUNDING result(s) differ from the golden files only in the last digit of some numbers (OK_ROUNDING)."
 fi
 NOGOLDEN=`grep -l '^OK_NOGOLDEN' "$RUNTMP"/status/* | wc -l`
 if [ "$NOGOLDEN" -gt 0 ]; then
